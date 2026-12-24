@@ -110,7 +110,7 @@
       track('site_open', { source: this.source });
     }
     routeFromUrl() {
-      const to = new URLSearchParams(location.search).get('to');
+      const to = new URLSearchParams(location.search).get('to') || (/\/check\/?$/.test(location.pathname) ? 'check' : null);
       if (!to) return;
       const SVC = ['auto', 'home', 'credit', 'visa', 'work', 'study'];
       if (to === 'move') this.state = Object.assign(this.state, { page: 'move', status: 'plan', hideStatus: true, svc: ['cons'] });
