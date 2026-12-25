@@ -200,6 +200,9 @@ html{-webkit-text-size-adjust:100%}
 <h1 style="margin:0;font-family:'Unbounded','Inter',sans-serif;font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.02em;text-wrap:balance">{{ d.title }}</h1>
 <p style="margin:0;font-size:18px;line-height:1.45;color:#374151">{{ d.lead }}</p>
 </div>
+<sc-if value="{{ d.isCons }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:10px"><div style="flex:1;min-width:0;background:#FFE766;border:1.5px solid #0A0A0A;border-radius:16px;padding:12px 10px;display:flex;flex-direction:column;gap:2px;align-items:center;text-align:center"><span style="font-family:'Unbounded','Inter',sans-serif;font-size:22px;font-weight:700;line-height:1.15">1 час</span><span style="font-size:14px;line-height:1.25;color:#0A0A0A">по видео</span></div><div style="flex:1;min-width:0;background:#fff;border:1.5px solid #0A0A0A;border-radius:16px;padding:12px 10px;display:flex;flex-direction:column;gap:2px;align-items:center;text-align:center"><span style="font-family:'Unbounded','Inter',sans-serif;font-size:22px;font-weight:700;line-height:1.15">1 на 1</span><span style="font-size:14px;line-height:1.25;color:#0A0A0A">только вы</span></div><div style="flex:1;min-width:0;background:#fff;border:1.5px solid #0A0A0A;border-radius:16px;padding:12px 10px;display:flex;flex-direction:column;gap:2px;align-items:center;text-align:center"><span style="font-family:'Unbounded','Inter',sans-serif;font-size:22px;font-weight:700;line-height:1.15">$150</span><span style="font-size:14px;line-height:1.25;color:#0A0A0A">за час</span></div></div>
+</sc-if>
 <div style="background:#F5F5F5;border-radius:18px;padding:18px 20px;font-size:17px;line-height:1.45;text-wrap:pretty"><span style="font-weight:800">Знакомо? </span>{{ d.pain }}</div>
 <sc-if value="{{ d.notCons }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-direction:column;gap:16px">
@@ -219,7 +222,6 @@ html{-webkit-text-size-adjust:100%}
 </div>
 <div style="display:flex;flex-direction:column;gap:12px">
 <h2 style="margin:0;font-family:'Unbounded','Inter',sans-serif;font-size:19px;line-height:1.25;font-weight:700;letter-spacing:-.01em">Как пройдёт час</h2>
-<p style="margin:0;font-size:17px;line-height:1.4;color:#374151">Один на один по видео.</p>
 <div style="display:flex;flex-direction:column;gap:10px">
 <div style="border:1.5px solid #0A0A0A;border-radius:16px;padding:14px 16px;font-size:17px;line-height:1.4"><span style="font-weight:800">10 минут. </span>Вы рассказываете о себе и о своих планах.</div>
 <div style="border:1.5px solid #0A0A0A;border-radius:16px;padding:14px 16px;font-size:17px;line-height:1.4"><span style="font-weight:800">40 минут. </span>Я рассказываю, как здесь устроена жизнь и сколько что стоит.</div>
@@ -750,9 +752,9 @@ html{-webkit-text-size-adjust:100%}
 </div>
 </div>
 </template>
-<script src="config.js?v=1798176144"></script>
-<script src="engine.js?v=1798176144"></script>
-<script src="component.js?v=1798176144"></script>
-<script src="app.js?v=1798176144"></script>
+<script src="config.js?v=1798176234"></script>
+<script src="engine.js?v=1798176234"></script>
+<script src="component.js?v=1798176234"></script>
+<script src="app.js?v=1798176234"></script>
 </body>
 </html>
