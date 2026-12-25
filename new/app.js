@@ -164,7 +164,9 @@
     leadText() {
       const S = this.state; const rv = this.renderVals();
       const c = this.contact('f'); const L = [];
-      L.push('🆕 Заявка с сайта');
+      const TYPES = { auto: '🚗 Машина', home: '🏠 Жильё', credit: '💳 Кредит', visa: '🛂 Визы', work: '💼 Работа', study: '🎓 Учёба', cons: '📞 Консультация' };
+      const tp = (S.svc || []).map((k) => TYPES[k]).filter(Boolean);
+      L.push((tp.length ? tp.join(' + ') : (S.status === 'plan' ? '✈️ Переезд' : '🆕 Заявка')) + ' | Заявка с сайта');
       L.push('Имя: ' + (this.vals.nm || '').trim());
       L.push('Связь: ' + CHAN[c.chan] + ' ' + c.value);
       L.push('Где: ' + (S.status === 'plan' ? 'Планирует переезд' : 'Уже в США'));
@@ -200,7 +202,7 @@
       if (err) { this.setState({ sendErr: err }); return; }
       const c = this.contact('b'); const rv = this.renderVals();
       const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || '';
-      const text = ['📞 Запрос на консультацию', 'Имя: ' + (this.vals.bn || '').trim(), 'Связь: ' + CHAN[c.chan] + ' ' + c.value, 'Хочет: ' + rv.bookSummary.replace(' по вашему времени.', '') + ' (время клиента' + (tz ? ', ' + tz : '') + ')', this.source ? 'Источник: ' + this.source : ''].filter(Boolean).join('\n');
+      const text = ['📞 Консультация | Запрос на запись', 'Имя: ' + (this.vals.bn || '').trim(), 'Связь: ' + CHAN[c.chan] + ' ' + c.value, 'Хочет: ' + rv.bookSummary.replace(' по вашему времени.', '') + ' (время клиента' + (tz ? ', ' + tz : '') + ')', this.source ? 'Источник: ' + this.source : ''].filter(Boolean).join('\n');
       this.setState({ sending: true, sendErr: '' });
       try {
         await this.deliver(text, false);
