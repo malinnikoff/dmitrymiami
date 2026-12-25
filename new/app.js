@@ -3,7 +3,7 @@
   const CFG = window.SITE_CONFIG || {};
   const ROOT = () => document.getElementById('app');
   const TPL = () => document.getElementById('tpl');
-  const CONTACT_IDS = ['nm', 'ph', 'phtg', 'ph2', 'bn', 'bp', 'bptg', 'bp2', 'trPhotos'];
+  const CONTACT_IDS = ['ig', 'nm', 'ph', 'phtg', 'ph2', 'bn', 'bp', 'bptg', 'bp2', 'trPhotos'];
   const CHAN = { wa: 'WhatsApp', tg: 'Telegram', call: 'Звонок' };
   const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
   const DOW = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
@@ -16,6 +16,7 @@
       super();
       this.vals = {}; this.ans = {}; this.files = []; this.openDet = [];
       this._shown = null; this._viewKey = ''; this.source = this.readSource();
+      const igq = (new URLSearchParams(location.search).get('ig') || '').trim(); if (igq) this.vals.ig = igq;
     }
     readSource() {
       const q = new URLSearchParams(location.search); const o = [];
@@ -161,14 +162,27 @@
         if (!r.ok) throw new Error('bad ' + r.status);
       } finally { clearTimeout(to); }
     }
+    igLink() {
+      const raw = (this.vals.ig || '').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[/?#].*$/, '');
+      return /^[A-Za-z0-9._]{1,30}$/.test(raw) ? { nick: raw, url: 'https://instagram.com/' + raw } : null;
+    }
+    chatLink(c) {
+      const digits = c.value.replace(/\D/g, '');
+      if (c.chan === 'wa') return digits ? 'https://wa.me/' + digits : '';
+      if (c.chan === 'tg') { const u = c.value.replace(/^@/, '').replace(/^https?:\/\/t\.me\//i, ''); return /^[A-Za-z0-9_]{4,}$/.test(u) ? 'https://t.me/' + u : (digits ? 'https://t.me/+' + digits : ''); }
+      return '';
+    }
     leadText() {
       const S = this.state; const rv = this.renderVals();
       const c = this.contact('f'); const L = [];
       const TYPES = { auto: '🚗 Машина', home: '🏠 Жильё', credit: '💳 Кредит', visa: '🛂 Визы', work: '💼 Работа', study: '🎓 Учёба', cons: '📞 Консультация' };
       const tp = (S.svc || []).map((k) => TYPES[k]).filter(Boolean);
-      L.push((tp.length ? tp.join(' + ') : (S.status === 'plan' ? '✈️ Переезд' : '🆕 Заявка')) + ' | Заявка с сайта');
+      const st = rv.curious ? '🔴 Любопытно' : '🟢 Готов';
+      L.push(st + ' | ' + (tp.length ? tp.join(' + ') : (S.status === 'plan' ? '✈️ Переезд' : '🆕 Заявка')));
       L.push('Имя: ' + (this.vals.nm || '').trim());
       L.push('Связь: ' + CHAN[c.chan] + ' ' + c.value);
+      const cl = this.chatLink(c); if (cl) L.push('Написать: ' + cl);
+      const ig = this.igLink(); if (ig) L.push('Instagram: ' + ig.url);
       L.push('Где: ' + (S.status === 'plan' ? 'Планирует переезд' : 'Уже в США'));
       const sv = (rv.svcItems || []).filter((x) => x.on).map((x) => x.label.replace(/^✓\s*/, ''));
       if (sv.length) L.push('Что нужно: ' + sv.join(', '));
@@ -202,7 +216,8 @@
       if (err) { this.setState({ sendErr: err }); return; }
       const c = this.contact('b'); const rv = this.renderVals();
       const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || '';
-      const text = ['📞 Консультация | Запрос на запись', 'Имя: ' + (this.vals.bn || '').trim(), 'Связь: ' + CHAN[c.chan] + ' ' + c.value, 'Хочет: ' + rv.bookSummary.replace(' по вашему времени.', '') + ' (время клиента' + (tz ? ', ' + tz : '') + ')', this.source ? 'Источник: ' + this.source : ''].filter(Boolean).join('\n');
+      const igb = this.igLink(); const cb = this.chatLink(c);
+      const text = ['💰 Платная консультация $150 | Запрос на запись', 'Имя: ' + (this.vals.bn || '').trim(), 'Связь: ' + CHAN[c.chan] + ' ' + c.value, cb ? 'Написать: ' + cb : '', igb ? 'Instagram: ' + igb.url : '', 'Хочет: ' + rv.bookSummary.replace(' по вашему времени.', '') + ' (время клиента' + (tz ? ', ' + tz : '') + ')', this.source ? 'Источник: ' + this.source : ''].filter(Boolean).join('\n');
       this.setState({ sending: true, sendErr: '' });
       try {
         await this.deliver(text, false);
