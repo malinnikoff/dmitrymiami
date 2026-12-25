@@ -213,14 +213,8 @@ html{-webkit-text-size-adjust:100%}
 <sc-if value="{{ d.isCons }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:22px">
 <div style="display:flex;flex-direction:column;gap:16px">
-<h2 style="margin:0;font-family:'Unbounded','Inter',sans-serif;font-size:19px;line-height:1.25;font-weight:700;letter-spacing:-.01em">Что вы получите до переезда</h2>
+<h2 style="margin:0;font-family:'Unbounded','Inter',sans-serif;font-size:19px;line-height:1.25;font-weight:700;letter-spacing:-.01em">О чём поговорим</h2>
 <sc-for list="{{ d.gainsA }}" as="g" hint-placeholder-count="3">
-<div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:32px;height:32px;border-radius:16px;background:#FFD600;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span style="font-size:17px;line-height:1.4;padding-top:3px">{{ g.text }}</span></div>
-</sc-for>
-</div>
-<div style="display:flex;flex-direction:column;gap:16px">
-<h2 style="margin:0;font-family:'Unbounded','Inter',sans-serif;font-size:19px;line-height:1.25;font-weight:700;letter-spacing:-.01em">Что вы получите после приезда</h2>
-<sc-for list="{{ d.gainsB }}" as="g" hint-placeholder-count="3">
 <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:32px;height:32px;border-radius:16px;background:#FFD600;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span style="font-size:17px;line-height:1.4;padding-top:3px">{{ g.text }}</span></div>
 </sc-for>
 </div>
@@ -228,13 +222,13 @@ html{-webkit-text-size-adjust:100%}
 <h2 style="margin:0;font-family:'Unbounded','Inter',sans-serif;font-size:19px;line-height:1.25;font-weight:700;letter-spacing:-.01em">Как пройдёт час</h2>
 <p style="margin:0;font-size:17px;line-height:1.4;color:#374151">Один на один по видео.</p>
 <div style="display:flex;flex-direction:column;gap:10px">
-<div style="border:1.5px solid #0A0A0A;border-radius:16px;padding:14px 16px;font-size:17px;line-height:1.4"><span style="font-weight:800">10 минут. </span>Вы рассказываете о себе, о том, когда и с кем хотите переехать.</div>
-<div style="border:1.5px solid #0A0A0A;border-radius:16px;padding:14px 16px;font-size:17px;line-height:1.4"><span style="font-weight:800">40 минут. </span>Я рассказываю, как проходит переезд шаг за шагом и как здесь живут на самом деле.</div>
+<div style="border:1.5px solid #0A0A0A;border-radius:16px;padding:14px 16px;font-size:17px;line-height:1.4"><span style="font-weight:800">10 минут. </span>Вы рассказываете о себе и о своих планах.</div>
+<div style="border:1.5px solid #0A0A0A;border-radius:16px;padding:14px 16px;font-size:17px;line-height:1.4"><span style="font-weight:800">40 минут. </span>Я рассказываю, как здесь устроена жизнь и сколько что стоит.</div>
 <div style="border:1.5px solid #0A0A0A;border-radius:16px;padding:14px 16px;font-size:17px;line-height:1.4"><span style="font-weight:800">10 минут. </span>Ваши вопросы, я отвечаю.</div>
 </div>
 </div>
 <div style="background:#F5F5F5;border-radius:18px;padding:18px 20px;font-size:17px;line-height:1.45;text-wrap:pretty"><span style="font-weight:800">Нужна помощь дальше? </span>С жильём, машиной и кредитной историей помогу сам.</div>
-<div style="background:#F5F5F5;border-radius:18px;padding:18px 20px;font-size:17px;line-height:1.45;text-wrap:pretty"><span style="font-weight:800">Почему мне можно доверять. </span>Я гражданин США, живу здесь 12 лет, приехал с нуля и без английского.</div>
+<div style="background:#F5F5F5;border-radius:18px;padding:18px 20px;font-size:17px;line-height:1.45;text-wrap:pretty"><span style="font-weight:800">Про что я могу рассказать. </span>Я живу в США 12 лет: 7 лет в Нью-Йорке, сейчас в Майами. Расскажу про эти два города из своего опыта.</div>
 <div style="background:#FFE766;border:1.5px solid #0A0A0A;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px"><div style="font-weight:800;font-size:20px">$150 за час</div><div style="font-size:15px;line-height:1.4">Время подтвержу в течение 24 часов и пришлю, как оплатить.</div></div>
 </div>
 </sc-if>
@@ -757,9 +751,9 @@ html{-webkit-text-size-adjust:100%}
 </div>
 </div>
 </template>
-<script src="config.js?v=1798174877"></script>
-<script src="engine.js?v=1798174877"></script>
-<script src="component.js?v=1798174877"></script>
-<script src="app.js?v=1798174877"></script>
+<script src="config.js?v=1798175633"></script>
+<script src="engine.js?v=1798175633"></script>
+<script src="component.js?v=1798175633"></script>
+<script src="app.js?v=1798175633"></script>
 </body>
 </html>
