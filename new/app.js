@@ -147,14 +147,15 @@
         return blob || file;
       } catch (e) { return file; }
     }
-    async deliver(text, withFiles) {
+    async deliver(text, withFiles, buttons) {
       const chan = this.state.chan ?? 'wa';
       if (!CFG.leadUrl) {
+        text = text.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
         const link = chan === 'wa' ? 'https://wa.me/19544772740?text=' + encodeURIComponent(text.slice(0, 1500)) : 'https://t.me/dmtriy_miami?text=' + encodeURIComponent(text.slice(0, 1500));
         const w = window.open(link, '_blank'); if (!w) location.href = link;
         this.state.fallback = true; return;
       }
-      const fd = new FormData(); fd.append('text', text); fd.append('hp', '');
+      const fd = new FormData(); fd.append('text', text); fd.append('hp', ''); fd.append('buttons', JSON.stringify(buttons || []));
       if (withFiles) { for (let i = 0; i < this.files.length; i++) { const b = await this.resize(this.files[i]); fd.append('photo' + i, b, 'photo' + i + '.jpg'); } }
       const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 25000);
       try {
@@ -174,22 +175,28 @@
     }
     leadText() {
       const S = this.state; const rv = this.renderVals();
-      const c = this.contact('f'); const L = [];
-      const TYPES = { auto: '🚗 Машина', home: '🏠 Жильё', credit: '💳 Кредит', visa: '🛂 Визы', work: '💼 Работа', study: '🎓 Учёба', cons: '📞 Консультация' };
+      const c = this.contact('f'); const L = []; const B = [];
+      const E = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const TYPES = { auto: '🚗 Машина', home: '🏠 Жильё', credit: '💳 Кредитная история', visa: '🛂 Визы', work: '💼 Работа', study: '🎓 Учёба', cons: '📞 Консультация' };
       const tp = (S.svc || []).map((k) => TYPES[k]).filter(Boolean);
-      const st = rv.curious ? '🔴 Любопытно' : '🟢 Готов';
-      L.push(st + ' | ' + (tp.length ? tp.join(' + ') : (S.status === 'plan' ? '✈️ Переезд' : '🆕 Заявка')));
-      L.push('Имя: ' + (this.vals.nm || '').trim());
-      L.push('Связь: ' + CHAN[c.chan] + ' ' + c.value);
-      const cl = this.chatLink(c); if (cl) L.push('Написать: ' + cl);
-      const ig = this.igLink(); if (ig) L.push('Instagram: ' + ig.url);
-      L.push('Где: ' + (S.status === 'plan' ? 'Планирует переезд' : 'Уже в США'));
+      L.push(rv.curious ? '<b>👀 ЛЮБОПЫТНО</b>' : '<b>🔥 ГОРЯЧАЯ ЗАЯВКА</b>');
+      L.push('<b>' + E(tp.length ? tp.join(' + ') : (S.status === 'plan' ? '✈️ Переезд' : '🆕 Заявка')) + '</b>');
+      L.push('');
+      L.push('<b>' + E((this.vals.nm || '').trim()) + '</b>');
+      L.push(E(CHAN[c.chan]) + ': ' + E(c.value));
+      L.push(E(S.status === 'plan' ? 'Планирует переезд' : 'Уже в США'));
+      const cl = this.chatLink(c);
+      if (cl) B.push({ text: c.chan === 'wa' ? '💬 WhatsApp' : '💬 Telegram', url: cl });
+      const ig = this.igLink();
+      if (ig) { B.push({ text: '📷 Instagram', url: ig.url }); L.push('Instagram: @' + E(ig.nick)); }
       const sv = (rv.svcItems || []).filter((x) => x.on).map((x) => x.label.replace(/^✓\s*/, ''));
-      if (sv.length) L.push('Что нужно: ' + sv.join(', '));
-      [1, 2, 3].forEach((n) => { const a = this.ans[n]; if (a) Object.keys(a).forEach((k) => L.push(k + ': ' + a[k])); });
-      if (this.files.length) L.push('Фото: ' + this.files.length + ' шт. (ниже)');
-      if (rv.sentNo) L.push('⚠️ Сайт показал отказ: ' + rv.noText);
-      if (this.source) L.push('Источник: ' + this.source);
+      const ansL = [];
+      [1, 2, 3].forEach((n) => { const a = this.ans[n]; if (a) Object.keys(a).forEach((k) => ansL.push(E(k.replace(/\?$/, '')) + ': <b>' + E(a[k]) + '</b>')); });
+      if (ansL.length) { L.push(''); ansL.forEach((x) => L.push(x)); }
+      if (this.files.length) { L.push(''); L.push('Фото: ' + this.files.length + ' шт. (ниже)'); }
+      if (rv.sentNo) L.push('\n⚠️ Сайт показал отказ: ' + E(rv.noText));
+      if (this.source) { L.push(''); L.push('Источник: ' + E(this.source)); }
+      this._buttons = B;
       return L.join('\n');
     }
     async doSubmit() {
@@ -201,7 +208,7 @@
       const text = this.leadText();
       this.setState({ sending: true, sendErr: '' });
       try {
-        await this.deliver(text, true);
+        await this.deliver(text, true, this._buttons);
         track('lead_sent', { source: this.source });
         this.setState({ sending: false, sent: true });
         setTimeout(() => this.scrollToForm(), 80);
@@ -217,10 +224,17 @@
       const c = this.contact('b'); const rv = this.renderVals();
       const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || '';
       const igb = this.igLink(); const cb = this.chatLink(c);
-      const text = ['💰 Платная консультация $150 | Запрос на запись', 'Имя: ' + (this.vals.bn || '').trim(), 'Связь: ' + CHAN[c.chan] + ' ' + c.value, cb ? 'Написать: ' + cb : '', igb ? 'Instagram: ' + igb.url : '', 'Хочет: ' + rv.bookSummary.replace(' по вашему времени.', '') + ' (время клиента' + (tz ? ', ' + tz : '') + ')', this.source ? 'Источник: ' + this.source : ''].filter(Boolean).join('\n');
+      const E = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const when = rv.bookSummary.replace(' по вашему времени.', '');
+      const tL = ['<b>💰 КОНСУЛЬТАЦИЯ $150</b>', '<b>' + E(when) + '</b>', '(время клиента' + (tz ? ', ' + E(tz) : '') + ')', '', '<b>' + E((this.vals.bn || '').trim()) + '</b>', E(CHAN[c.chan]) + ': ' + E(c.value)];
+      const bB = [];
+      if (cb) bB.push({ text: c.chan === 'wa' ? '💬 WhatsApp' : '💬 Telegram', url: cb });
+      if (igb) { bB.push({ text: '📷 Instagram', url: igb.url }); tL.push('Instagram: @' + E(igb.nick)); }
+      if (this.source) { tL.push(''); tL.push('Источник: ' + E(this.source)); }
+      const text = tL.join('\n');
       this.setState({ sending: true, sendErr: '' });
       try {
-        await this.deliver(text, false);
+        await this.deliver(text, false, bB);
         track('book_sent', { source: this.source });
         this.setState({ sending: false, bookDone: true });
         setTimeout(() => this.toPageTop(), 80);
