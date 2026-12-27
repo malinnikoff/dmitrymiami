@@ -321,7 +321,7 @@ html{-webkit-text-size-adjust:100%}
 <span style="flex:1"><span style="display:block;font-size:18px;font-weight:700">Помощь на месте</span><span style="display:block;font-size:15px;color:#6B7280">Жильё, машина, кредит и другое</span></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;transform:{{ helpRot }};transition:transform .2s"><path d="M6 9l6 6 6-6"/></svg>
 </button>
 <sc-if value="{{ helpOpen }}" hint-placeholder-val="{{ false }}">
-<div style="padding:0 18px 18px;display:flex;flex-direction:column;gap:12px"><p style="margin:0;font-size:15px;line-height:1.5;color:#374151">Помогаю вместе с партнёрами, с которыми работаю. Выберите, что нужно:</p><div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" onClick="{{ pickHome }}" style="min-height:44px;padding:10px 14px;border:1.5px solid #DCE3EE;border-radius:12px;background:#F2F6FC;color:#0A0A0A;font-size:15px;font-weight:700">Жильё</button><button type="button" onClick="{{ pickCredit }}" style="min-height:44px;padding:10px 14px;border:1.5px solid #DCE3EE;border-radius:12px;background:#F2F6FC;color:#0A0A0A;font-size:15px;font-weight:700">Кредитная история</button><button type="button" onClick="{{ pickAuto }}" style="min-height:44px;padding:10px 14px;border:1.5px solid #DCE3EE;border-radius:12px;background:#F2F6FC;color:#0A0A0A;font-size:15px;font-weight:700">Машина</button><button type="button" onClick="{{ pickHealth }}" style="min-height:44px;padding:10px 14px;border:1.5px solid #DCE3EE;border-radius:12px;background:#F2F6FC;color:#0A0A0A;font-size:15px;font-weight:700">Медицина и страховка</button><button type="button" onClick="{{ pickWork }}" style="min-height:44px;padding:10px 14px;border:1.5px solid #DCE3EE;border-radius:12px;background:#F2F6FC;color:#0A0A0A;font-size:15px;font-weight:700">Работа</button><button type="button" onClick="{{ pickStudy }}" style="min-height:44px;padding:10px 14px;border:1.5px solid #DCE3EE;border-radius:12px;background:#F2F6FC;color:#0A0A0A;font-size:15px;font-weight:700">Учёба</button></div></div>
+<div style="padding:0 18px 18px;display:flex;flex-direction:column;gap:12px"><p style="margin:0;font-size:15px;line-height:1.5;color:#374151">Помогаю вместе с партнёрами, с которыми работаю. Выберите, что нужно:</p><div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" onClick="{{ pickHome }}" style="min-height:44px;padding:10px 14px;border:1.5px solid #DCE3EE;border-radius:12px;background:#F2F6FC;color:#0A0A0A;font-size:15px;font-weight:700">Жильё</button><button type="button" onClick="{{ pickCredit }}" style="min-height:44px;padding:10px 14px;border:1.5px solid #DCE3EE;border-radius:12px;background:#F2F6FC;color:#0A0A0A;font-size:15px;font-weight:700">Кредитная история</button><button type="button" onClick="{{ pickAuto }}" style="min-height:44px;padding:10px 14px;border:1.5px solid #DCE3EE;border-radius:12px;background:#F2F6FC;color:#0A0A0A;font-size:15px;font-weight:700">Машина</button><button type="button" onClick="{{ pickHealth }}" style="min-height:44px;padding:10px 14px;border:1.5px solid #DCE3EE;border-radius:12px;background:#F2F6FC;color:#0A0A0A;font-size:15px;font-weight:700">Медицина и страховка</button><button type="button" onClick="{{ pickWork }}" style="min-height:44px;padding:10px 14px;border:1.5px solid #DCE3EE;border-radius:12px;background:#F2F6FC;color:#0A0A0A;font-size:15px;font-weight:700">Работа</button><button type="button" onClick="{{ pickStudy }}" style="min-height:44px;padding:10px 14px;border:1.5px solid #DCE3EE;border-radius:12px;background:#F2F6FC;color:#0A0A0A;font-size:15px;font-weight:700">Учёба</button><button type="button" onClick="{{ pickProf }}" style="min-height:44px;padding:10px 14px;border:1.5px solid #DCE3EE;border-radius:12px;background:#F2F6FC;color:#0A0A0A;font-size:15px;font-weight:700">Обучение профессии</button></div></div>
 </sc-if>
 </div>
 </div>
@@ -639,6 +639,16 @@ html{-webkit-text-size-adjust:100%}
 </div>
 </div>
 </sc-if>
+<sc-if value="{{ showProf }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="font-weight:700;font-size:17px">Чему хотите научиться? <span style="font-weight:400;color:#6B7280;font-size:15px">Можно несколько</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{ profItems }}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height:44px;padding:10px 16px;border-radius:14px;font-size:15px;font-weight:600;border:1.5px solid #0A0A0A;background:{{ c.bg }};color:{{ c.fg }};text-align:left">{{ c.label }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{ showCredit }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:10px">
 <div style="font-weight:700;font-size:17px">Что вам нужно? <span style="font-weight:400;color:#6B7280;font-size:15px">Можно несколько</span></div>
@@ -787,9 +797,9 @@ html{-webkit-text-size-adjust:100%}
 </div>
 </div>
 </template>
-<script src="config.js?v=1798403658"></script>
-<script src="engine.js?v=1798403658"></script>
-<script src="component.js?v=1798403658"></script>
-<script src="app.js?v=1798403658"></script>
+<script src="config.js?v=1798404039"></script>
+<script src="engine.js?v=1798404039"></script>
+<script src="component.js?v=1798404039"></script>
+<script src="app.js?v=1798404039"></script>
 </body>
 </html>

@@ -30,6 +30,7 @@ class Component extends DCLogic {
       study: { title: 'Учёба в США', lead: 'Поможем выбрать программу и подготовиться к поступлению и студенческой визе.', pain: 'Непонятно, куда поступать, как подать документы и что нужно для студенческой визы. Ошибка на этом пути стоит года и денег.', gains: ['Программа и учебное заведение под вашу цель и бюджет', 'Документы и подготовка к студенческой визе без ошибок', 'Понятный путь от выбора программы до приезда в США'], cta: 'Узнать про учёбу', note: 'Мы свяжемся с вами в ближайшее время' },
       first: { title: 'Первые недели в США', lead: 'Расскажу, что сделать в первые недели: банк, связь, SSN, ID и права. И подскажу, к кому обратиться.', pain: 'В первые недели нужно сделать много всего сразу, и каждый шаг зависит от другого. Ошибка в порядке стоит времени и денег.', gains: ['Поймёте, с чего начать и в каком порядке', 'Узнаете, как открыть счёт и карту, оформить связь, получить SSN, ID и права', 'Подскажу, к кому обратиться, если нужна помощь'], cta: 'Узнать, с чего начать', note: 'Я свяжусь с вами и расскажу, с чего начать' },
       health: { title: 'Медицина и страховка', lead: 'Помогу разобраться со страховкой и найти врача.', pain: 'Медицина в США сложная и дорогая. Не та страховка или врач вне сети могут обойтись в тысячи долларов.', gains: ['Разберётесь, как устроена страховка и на что смотреть', 'Узнаете, как найти врача и не попасть на лишние расходы', 'Подскажу, к кому обратиться за подбором страховки'], cta: 'Узнать про страховку', note: 'Мы свяжемся с вами в ближайшее время' },
+      prof: { title: 'Обучение профессии', lead: 'Подберём, где и у кого пройти обучение в\u00a0Майами.', pain: 'Хочется освоить профессию, но непонятно, какую выбрать и к\u00a0кому идти. Курсов много, и\u00a0выбрать трудно.', gains: ['Выберете направление прямо в заявке', 'Познакомим с человеком, который учит этому в Майами', 'Расскажем, как проходит обучение и с чего начать'], cta: 'Выбрать профессию', note: 'Мы свяжемся с вами в ближайшее время' },
       work: { title: 'Работа и профессия', lead: 'Если у вас есть специальность, познакомим с работодателями. Если нет, подберём профессию и обучение.', pain: 'Нет связей и непонятно, куда идти со своей специальностью. А иногда специальности нет вообще, и неясно, чему учиться.', gains: ['Есть специальность: знакомим с работодателями, которых знаем лично', 'Специальности нет: подберём профессию и обучение, онлайн или офлайн, например барбер, Amazon, недвижимость, handyman, стройка', 'После обучения поможем выйти на работу или начать своё дело'], cta: 'Найти работу или профессию', note: 'Я перезвоню вам в ближайшее время' }
     };
   }
@@ -258,6 +259,7 @@ class Component extends DCLogic {
       { id: 'study', label: 'Учёба в США' },
       { id: 'health', label: 'Медицина и страховка' },
       { id: 'work', label: 'Работа и профессия' },
+      { id: 'prof', label: 'Обучение профессии' },
       { id: 'other', label: 'Другое' }
     ].filter((x) => (status === 'plan' ? !(x.id === 'auto' || x.id === 'credit') : !(x.id === 'cons' || x.id === 'study' || x.id === 'first'))).map((x) => {
       const on = svc.includes(x.id);
@@ -294,6 +296,8 @@ class Component extends DCLogic {
     const chanItems = mk(A([['wa', 'WhatsApp'], ['tg', 'Telegram'], ['call', 'Звонок']]), chan, 'chan');
     const goals = S.goals ?? [];
     const goalItems = [['build', 'Построить с нуля'], ['improve', 'Улучшить'], ['unk', 'Пока не знаю']].map(([id, label]) => { const on = goals.includes(id); return { label: (on ? '✓ ' : '') + label, on, ...this.pill(on), pick: () => this.setState({ goals: on ? goals.filter((g) => g !== id) : goals.concat(id) }) }; });
+    const profs = S.profs ?? [];
+    const profItems = [['amazon', 'Торговля на Amazon'], ['barber', 'Мужские стрижки (барбер)'], ['broker', 'Продажа машин (автоброкер)'], ['realtor', 'Продажа недвижимости (риэлтор)'], ['detail', 'Уход за машиной (детейлинг)'], ['wrap', 'Оклейка машин плёнкой'], ['handy', 'Мелкий ремонт в доме (хэндимен)'], ['ai', 'Искусственный интеллект']].map(([id, label]) => { const on = profs.includes(id); return { label: (on ? '✓ ' : '') + label, on, ...this.pill(on), pick: () => this.setState({ profs: on ? profs.filter((g) => g !== id) : profs.concat(id) }) }; });
     const negItems = mk(A([['yes', 'Да'], ['no', 'Нет'], ['unk', 'Не знаю']]), S.neg ?? '', 'neg');
     const cardsItems = mk(A([['yes', 'Да'], ['no', 'Нет']]), S.cards ?? '', 'cards');
     const payItems = mk(A([['p1', 'До $500'], ['p2', '$500-$800'], ['p3', '$800-$1,200'], ['p4', '$1,200-$1,800'], ['p5', 'Больше $1,800'], ['p0', 'Свой вариант']]), S.pay ?? '', 'pay');
@@ -315,6 +319,7 @@ class Component extends DCLogic {
     const bizAmtItems = mk(A([['b1', 'До $50 тысяч'], ['b2', '$50-100 тысяч'], ['b3', '$100-500 тысяч'], ['b4', 'Больше $500 тысяч'], ['b0', 'Пока не знаю']]), S.bizAmt ?? '', 'bizAmt');
     const bizPassItems = mk(A([['ua', 'Украина'], ['ru', 'Россия'], ['kz', 'Казахстан'], ['oth', 'Другая страна']]), S.bizPass ?? '', 'bizPass');
     const showHome = !isPlan && svc.includes('home');
+    const showProf = svc.includes('prof');
     const showCredit = !isPlan && svc.includes('credit');
     const showPay = showCar && S.carPay !== 'cash';
     const showScore = showCredit || (showCar && financed);
@@ -405,13 +410,14 @@ class Component extends DCLogic {
       pickVisa: () => this.openDetail('visa'),
       pickWork: () => this.openDetail('work'),
       pickStudy: () => this.openDetail('study'),
+      pickProf: () => this.openDetail('prof'),
       pickHealth: () => this.openDetail('health'),
       passX: 'calc((100% - 44px) * ' + p.toFixed(3) + ')',
       roadFill: 'calc((100% - 0px) * ' + p.toFixed(3) + ' + 8px)',
       goIn: () => this.enter('us'),
       backEntry: () => this.enter(null),
       goPlan: () => this.enter('move'),
-      statusItems, svcItems, showPurposeEntry, visaUnk, introText, whenItems, moneyItems, purposeItems, fromItems, carCondItems, carPayItems, payItems, showPay,  showTrade: showCar && S.trade === 'yes', showPayOwn: showPay && S.pay === 'p0', scoreItems, ssnItems, tradeItems, homeKindItems, homeWhoItems, petsItems, incomeItems, goalItems, negItems, cardsItems, chanItems, chanWa: chan === 'wa', chanTg: chan === 'tg', chanCall: chan === 'call', showCar, showVisa, showVisaPick, showBiz, showMoney, showVisaMoney, visaMoneyItems, visaMoneyTitle, visaMoneyHint, bizAmtItems, bizPassItems, visaKindItems, visaNowItems, showHome, showCredit, showScore, showSsn, entryItems, lawItems, whoItems, isPlan,
+      statusItems, svcItems, profItems, showProf, showPurposeEntry, visaUnk, introText, whenItems, moneyItems, purposeItems, fromItems, carCondItems, carPayItems, payItems, showPay,  showTrade: showCar && S.trade === 'yes', showPayOwn: showPay && S.pay === 'p0', scoreItems, ssnItems, tradeItems, homeKindItems, homeWhoItems, petsItems, incomeItems, goalItems, negItems, cardsItems, chanItems, chanWa: chan === 'wa', chanTg: chan === 'tg', chanCall: chan === 'call', showCar, showVisa, showVisaPick, showBiz, showMoney, showVisaMoney, visaMoneyItems, visaMoneyTitle, visaMoneyHint, bizAmtItems, bizPassItems, visaKindItems, visaNowItems, showHome, showCredit, showScore, showSsn, entryItems, lawItems, whoItems, isPlan,
       cityLabel: isPlan ? 'В какой город или штат хотите приехать' : 'Город и штат',
       noText,
       verdictNo, curious: verdictNo || (!isPlan && when === 'later'),

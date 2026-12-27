@@ -113,7 +113,7 @@
     routeFromUrl() {
       const to = new URLSearchParams(location.search).get('to') || (/\/check\/?$/.test(location.pathname) ? 'check' : null);
       if (!to) return;
-      const SVC = ['auto', 'home', 'credit', 'visa', 'work', 'study', 'first', 'health', 'bizvisa'];
+      const SVC = ['auto', 'home', 'credit', 'visa', 'work', 'prof', 'study', 'first', 'health', 'bizvisa'];
       if (to === 'move') this.state = Object.assign(this.state, { page: 'move', status: 'plan', hideStatus: true, svc: ['cons'] });
       else if (to === 'us') this.state = Object.assign(this.state, { page: 'us', status: 'in', hideStatus: true, svc: [] });
       else if (SVC.indexOf(to) >= 0) this.state = Object.assign(this.state, { page: 'us', status: 'in', hideStatus: true, svc: [to], detail: to });
@@ -177,7 +177,7 @@
       const S = this.state; const rv = this.renderVals();
       const c = this.contact('f'); const L = []; const B = [];
       const E = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      const TYPES = { auto: '🚗 Машина', home: '🏠 Жильё', credit: '💳 Кредитная история', visa: '🛂 Визы', bizvisa: '💼 Бизнес-визы', work: '💼 Работа', study: '🎓 Учёба', first: '🧭 Первые недели', health: '🩺 Медицина и страховка', cons: '📞 Консультация' };
+      const TYPES = { auto: '🚗 Машина', home: '🏠 Жильё', credit: '💳 Кредитная история', visa: '🛂 Визы', bizvisa: '💼 Бизнес-визы', work: '💼 Работа', study: '🎓 Учёба', prof: '🎓 Обучение профессии', first: '🧭 Первые недели', health: '🩺 Медицина и страховка', cons: '📞 Консультация' };
       const tp = (S.svc || []).map((k) => (k === 'visa' && S.visaKind === 'biz' ? TYPES.bizvisa : TYPES[k])).filter(Boolean);
       L.push(rv.curious ? '<b>👀 ЛЮБОПЫТНО</b>' : '<b>🔥 ГОРЯЧАЯ ЗАЯВКА</b>');
       L.push('<b>' + E(tp.length ? tp.join(' + ') : (S.status === 'plan' ? '✈️ Переезд' : '🆕 Заявка')) + '</b>');
