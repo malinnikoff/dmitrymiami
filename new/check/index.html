@@ -239,9 +239,6 @@ html{-webkit-text-size-adjust:100%}
 <sc-if value="{{ d.isCons }}" hint-placeholder-val="{{ false }}">
 <button type="button" onClick="{{ closeDetail }}" style="min-height:48px;padding:6px 12px;border:0;background:transparent;color:#374151;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-wrap:balance">Не нужна консультация? Выберите услугу и оставьте бесплатную заявку</button>
 </sc-if>
-<sc-if value="{{ d.hasAlt }}" hint-placeholder-val="{{ false }}">
-<button type="button" onClick="{{ openAlt }}" style="min-height:48px;padding:6px 12px;border:0;background:transparent;color:#374151;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-wrap:balance">{{ d.alt }}</button>
-</sc-if>
 <div style="font-size:14px;color:#6B7280;text-align:center;text-wrap:balance">{{ d.note }}</div>
 </div>
 </div>
@@ -376,6 +373,16 @@ html{-webkit-text-size-adjust:100%}
 
 <sc-if value="{{ step2 }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:20px">
+<sc-if value="{{ showVisaPick }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="font-weight:700;font-size:17px">Какая виза вас интересует?</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{ visaKindItems }}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height:44px;padding:0 16px;border-radius:14px;font-size:15px;font-weight:600;border:1.5px solid #0A0A0A;background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
 <div style="display:flex;flex-direction:column;gap:10px">
 <div style="font-weight:700;font-size:17px">Когда планируете?</div>
 <div style="display:flex;flex-wrap:wrap;gap:10px">
@@ -435,16 +442,6 @@ html{-webkit-text-size-adjust:100%}
 <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height:44px;padding:0 16px;border-radius:14px;font-size:15px;font-weight:600;border:1.5px solid #0A0A0A;background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</button>
 </sc-for>
 </div>
-</div>
-</div>
-</sc-if>
-<sc-if value="{{ showVisa }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;flex-direction:column;gap:10px">
-<div style="font-weight:700;font-size:17px">Что вам нужно?</div>
-<div style="display:flex;flex-wrap:wrap;gap:10px">
-<sc-for list="{{ visaKindItems }}" as="c" hint-placeholder-count="4">
-<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height:44px;padding:0 16px;border-radius:14px;font-size:15px;font-weight:600;border:1.5px solid #0A0A0A;background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</button>
-</sc-for>
 </div>
 </div>
 </sc-if>
@@ -775,9 +772,9 @@ html{-webkit-text-size-adjust:100%}
 </div>
 </div>
 </template>
-<script src="config.js?v=1798393240"></script>
-<script src="engine.js?v=1798393240"></script>
-<script src="component.js?v=1798393240"></script>
-<script src="app.js?v=1798393240"></script>
+<script src="config.js?v=1798393534"></script>
+<script src="engine.js?v=1798393534"></script>
+<script src="component.js?v=1798393534"></script>
+<script src="app.js?v=1798393534"></script>
 </body>
 </html>

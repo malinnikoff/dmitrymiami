@@ -178,7 +178,7 @@
       const c = this.contact('f'); const L = []; const B = [];
       const E = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       const TYPES = { auto: '🚗 Машина', home: '🏠 Жильё', credit: '💳 Кредитная история', visa: '🛂 Визы', bizvisa: '💼 Бизнес-визы', work: '💼 Работа', study: '🎓 Учёба', first: '🧭 Первые недели', health: '🩺 Медицина и страховка', cons: '📞 Консультация' };
-      const tp = (S.svc || []).map((k) => TYPES[k]).filter(Boolean);
+      const tp = (S.svc || []).map((k) => (k === 'visa' && S.visaKind === 'biz' ? TYPES.bizvisa : TYPES[k])).filter(Boolean);
       L.push(rv.curious ? '<b>👀 ЛЮБОПЫТНО</b>' : '<b>🔥 ГОРЯЧАЯ ЗАЯВКА</b>');
       L.push('<b>' + E(tp.length ? tp.join(' + ') : (S.status === 'plan' ? '✈️ Переезд' : '🆕 Заявка')) + '</b>');
       if ((S.svc || []).some((k) => ['first', 'health', 'visa', 'bizvisa'].indexOf(k) >= 0)) L.push((S.svc || []).some((k) => k === 'visa' || k === 'bizvisa') ? '⚠️ Нет партнёра: подобрать адвоката, ответить лично' : '⚠️ Нет партнёра: ответить лично, подобрать человека');
