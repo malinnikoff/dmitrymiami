@@ -248,17 +248,20 @@
       const S = this.state; const chan = S.chan ?? 'wa';
       const n = this.files.length;
       const svcs = S.svc || [];
-      const noPartner = svcs.some((k) => ['first', 'health', 'visa', 'bizvisa'].indexOf(k) >= 0);
+      const hasAny = (list) => svcs.some((k) => list.indexOf(k) >= 0);
+      const kMe = hasAny(['cons', 'auto', 'home', 'work']), kMgr = hasAny(['credit', 'study']), kFind = hasAny(['first', 'health', 'visa', 'bizvisa']);
       const onlyLaw = svcs.length > 0 && svcs.every((k) => k === 'visa' || k === 'bizvisa');
-      const hasPartner = svcs.some((k) => ['first', 'health', 'visa', 'bizvisa', 'cons'].indexOf(k) < 0);
       const mgr = chan === 'tg' ? 'Мой менеджер напишет вам в Telegram' : chan === 'call' ? 'Мой менеджер позвонит вам' : 'Мой менеджер свяжется с вами';
       const me = chan === 'tg' ? 'Я напишу вам в Telegram' : chan === 'call' ? 'Я позвоню вам' : 'Я свяжусь с вами';
+      const kinds = (kMe ? 1 : 0) + (kMgr ? 1 : 0) + (kFind ? 1 : 0);
       const thanks = S.fallback
         ? 'Откроется чат со мной. Нажмите «Отправить», и заявка придёт ко мне.'
-        : svcs.indexOf('cons') >= 0 ? 'Заявка принята. ' + me + ' в течение 48 часов.'
-        : noPartner && hasPartner ? 'Заявка принята. ' + mgr + ' в течение рабочего дня, а по остальным вопросам я вернусь к вам с ответом в течение нескольких дней.'
-        : noPartner ? (onlyLaw ? 'Заявка принята. Я подберу адвоката по вашему вопросу и вернусь к вам с ответом в течение нескольких дней.' : 'Заявка принята. Я подберу человека по вашему вопросу и вернусь к вам с ответом в течение нескольких дней.')
-        : 'Заявка принята. ' + mgr + ' в течение рабочего дня.';
+        : hasAny(['cons']) ? 'Заявка принята. ' + me + ' в течение 48 часов.'
+        : kinds > 1 ? (kFind ? 'Заявка принята. Мы свяжемся с вами в течение нескольких дней.' : 'Заявка принята. Мы свяжемся с вами в течение 48 часов.')
+        : kMe ? 'Заявка принята. ' + me + ' в течение 48 часов.'
+        : kMgr ? 'Заявка принята. ' + mgr + ' в течение рабочего дня.'
+        : onlyLaw ? 'Заявка принята. Я подберу адвоката по вашему вопросу и вернусь к вам с ответом в течение нескольких дней.'
+        : 'Заявка принята. Я подберу человека по вашему вопросу и вернусь к вам с ответом в течение нескольких дней.';
       return Object.assign(v, {
         photoLabel: n ? 'Выбрано фото: ' + n + '. Добавить ещё' : 'Добавить фото',
         thanksText: thanks,
