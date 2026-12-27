@@ -185,7 +185,7 @@
       L.push('');
       L.push('<b>' + E((this.vals.nm || '').trim()) + '</b>');
       L.push(E(CHAN[c.chan]) + ': ' + E(c.value));
-      L.push(E(S.status === 'plan' ? 'Планирует переезд' : 'Уже в США'));
+      if (!((S.svc || []).length && (S.svc || []).every((k) => k === 'prof'))) L.push(E(S.status === 'plan' ? 'Планирует переезд' : 'Уже в США'));
       const cl = this.chatLink(c);
       if (cl) B.push({ text: c.chan === 'wa' ? '💬 WhatsApp' : '💬 Telegram', url: cl });
       const ig = this.igLink();
@@ -257,8 +257,8 @@
       return Object.assign(v, {
         photoLabel: n ? 'Выбрано фото: ' + n + '. Добавить ещё' : 'Добавить фото',
         thanksText: thanks,
-        showChecklist: S.status === 'plan' || svcs.indexOf('cons') >= 0,
-        noChecklist: !(S.status === 'plan' || svcs.indexOf('cons') >= 0),
+        showChecklist: (svcs.length && svcs.every((k) => k === 'prof')) ? S.profWhere === 'plan' : (S.status === 'plan' || svcs.indexOf('cons') >= 0),
+        noChecklist: !((svcs.length && svcs.every((k) => k === 'prof')) ? S.profWhere === 'plan' : (S.status === 'plan' || svcs.indexOf('cons') >= 0)),
         sendErr: S.sendErr || '',
         submitLabel: S.sending ? 'Отправляю…' : 'Отправить ответы',
         bookLabel: S.sending ? 'Отправляю…' : 'Отправить запрос',

@@ -30,7 +30,7 @@ class Component extends DCLogic {
       study: { title: 'Учёба в США', lead: 'Поможем выбрать программу и подготовиться к поступлению и студенческой визе.', pain: 'Непонятно, куда поступать, как подать документы и что нужно для студенческой визы. Ошибка на этом пути стоит года и денег.', gains: ['Программа и учебное заведение под вашу цель и бюджет', 'Документы и подготовка к студенческой визе без ошибок', 'Понятный путь от выбора программы до приезда в США'], cta: 'Узнать про учёбу', note: 'Мы свяжемся с вами в ближайшее время' },
       first: { title: 'Первые недели в США', lead: 'Расскажу, что сделать в первые недели: банк, связь, SSN, ID и права. И подскажу, к кому обратиться.', pain: 'В первые недели нужно сделать много всего сразу, и каждый шаг зависит от другого. Ошибка в порядке стоит времени и денег.', gains: ['Поймёте, с чего начать и в каком порядке', 'Узнаете, как открыть счёт и карту, оформить связь, получить SSN, ID и права', 'Подскажу, к кому обратиться, если нужна помощь'], cta: 'Узнать, с чего начать', note: 'Я свяжусь с вами и расскажу, с чего начать' },
       health: { title: 'Медицина и страховка', lead: 'Помогу разобраться со страховкой и найти врача.', pain: 'Медицина в США сложная и дорогая. Не та страховка или врач вне сети могут обойтись в тысячи долларов.', gains: ['Разберётесь, как устроена страховка и на что смотреть', 'Узнаете, как найти врача и не попасть на лишние расходы', 'Подскажу, к кому обратиться за подбором страховки'], cta: 'Узнать про страховку', note: 'Мы свяжемся с вами в ближайшее время' },
-      prof: { isProf: true, profs: ['Торговля на Amazon', 'Мужские стрижки (барбер)', 'Продажа машин (автоброкер)', 'Продажа недвижимости (риэлтор)', 'Уход за машиной (детейлинг)', 'Оклейка машин плёнкой', 'Мелкий ремонт в доме (хэндимен)', 'Искусственный интеллект'], title: 'Обучение профессии', lead: 'Подберём, где и у кого пройти обучение в\u00a0Майами.', pain: 'Хочется освоить профессию, но непонятно, какую выбрать и к\u00a0кому идти. Курсов много, и\u00a0выбрать трудно.', gains: ['Познакомим с человеком, который учит этому в Майами', 'Расскажем, как проходит обучение и с чего начать'], cta: 'Выбрать профессию', note: 'Мы свяжемся с вами в ближайшее время' },
+      prof: { isProf: true, profs: ['Торговля на Amazon', 'Мужские стрижки (барбер)', 'Продажа машин (автоброкер)', 'Продажа недвижимости (риэлтор)', 'Уход за машиной (детейлинг)', 'Оклейка машин плёнкой', 'Мелкий ремонт в доме (хэндимен)', 'Искусственный интеллект'], title: 'Обучение профессии', lead: 'Подберём, где и у\u00a0кого пройти обучение в\u00a0США, очно или онлайн.', pain: 'Хочется освоить профессию, но непонятно, какую выбрать и к\u00a0кому идти. Курсов много, и\u00a0выбрать трудно.', gains: ['Познакомим с человеком, который учит этому', 'Расскажем, как проходит обучение и с чего начать'], cta: 'Выбрать профессию', note: 'Мы свяжемся с вами в ближайшее время' },
       work: { title: 'Работа и профессия', lead: 'Если у вас есть специальность, познакомим с работодателями. Если нет, подберём профессию и обучение.', pain: 'Нет связей и непонятно, куда идти со своей специальностью. А иногда специальности нет вообще, и неясно, чему учиться.', gains: ['Есть специальность: знакомим с работодателями, которых знаем лично', 'Специальности нет: подберём профессию и обучение, онлайн или офлайн, например барбер, Amazon, недвижимость, handyman, стройка', 'После обучения поможем выйти на работу или начать своё дело'], cta: 'Найти работу или профессию', note: 'Я перезвоню вам в ближайшее время' }
     };
   }
@@ -265,7 +265,8 @@ class Component extends DCLogic {
       const on = svc.includes(x.id);
       return { label: (on ? '✓ ' : '') + x.label, on, ...this.pill(on), toggle: () => this.setState({ svc: on ? svc.filter((i) => i !== x.id) : svc.concat(x.id) }) };
     });
-    const isPlan = status === 'plan';
+    const onlyProf = svc.length > 0 && svc.every((x) => x === 'prof');
+    const isPlan = status === 'plan' && !onlyProf;
     const money = S.money ?? '';
     const purpose = S.purpose ?? 'live';
     const entry = S.entry ?? 'have';
@@ -298,6 +299,9 @@ class Component extends DCLogic {
     const goalItems = [['build', 'Построить с нуля'], ['improve', 'Улучшить'], ['unk', 'Пока не знаю']].map(([id, label]) => { const on = goals.includes(id); return { label: (on ? '✓ ' : '') + label, on, ...this.pill(on), pick: () => this.setState({ goals: on ? goals.filter((g) => g !== id) : goals.concat(id) }) }; });
     const profs = S.profs ?? [];
     const profItems = [['amazon', 'Торговля на Amazon'], ['barber', 'Мужские стрижки (барбер)'], ['broker', 'Продажа машин (автоброкер)'], ['realtor', 'Продажа недвижимости (риэлтор)'], ['detail', 'Уход за машиной (детейлинг)'], ['wrap', 'Оклейка машин плёнкой'], ['handy', 'Мелкий ремонт в доме (хэндимен)'], ['ai', 'Искусственный интеллект']].map(([id, label]) => { const on = profs.includes(id); return { label: (on ? '✓ ' : '') + label, on, ...this.pill(on), pick: () => this.setState({ profs: on ? profs.filter((g) => g !== id) : profs.concat(id) }) }; });
+    const profWhereItems = mk(A([['in', 'Да, я в США'], ['plan', 'Нет, планирую переезд'], ['online', 'Нет, хочу учиться онлайн']]), S.profWhere ?? '', 'profWhere');
+    const profFmtItems = mk(A([['off', 'Очно, на месте'], ['on', 'Онлайн'], ['unk', 'Пока не знаю']]), S.profFmt ?? '', 'profFmt');
+    const profExpItems = mk(A([['none', 'Опыта нет'], ['some', 'Небольшой опыт'], ['big', 'Есть большой опыт']]), S.profExp ?? '', 'profExp');
     const negItems = mk(A([['yes', 'Да'], ['no', 'Нет'], ['unk', 'Не знаю']]), S.neg ?? '', 'neg');
     const cardsItems = mk(A([['yes', 'Да'], ['no', 'Нет']]), S.cards ?? '', 'cards');
     const payItems = mk(A([['p1', 'До $500'], ['p2', '$500-$800'], ['p3', '$800-$1,200'], ['p4', '$1,200-$1,800'], ['p5', 'Больше $1,800'], ['p0', 'Свой вариант']]), S.pay ?? '', 'pay');
@@ -339,6 +343,7 @@ class Component extends DCLogic {
       if (parts.length) introText = parts.join(' ');
     }
     introText += ' Ответьте на несколько вопросов, и мы поймём, можем ли вам помочь.';
+    if (onlyProf) introText = 'Ответьте на несколько вопросов, и мы подберём, где и у кого пройти обучение.';
     const noUS = isPlan && svc.length > 0 && svc.every((x) => x === 'auto' || x === 'credit');
     const noWhen = isPlan && when === 'later';
     const showMoney = !(svc.length > 0 && svc.every((x) => x === 'visa' || x === 'bizvisa'));
@@ -417,8 +422,8 @@ class Component extends DCLogic {
       goIn: () => this.enter('us'),
       backEntry: () => this.enter(null),
       goPlan: () => this.enter('move'),
-      statusItems, svcItems, profItems, showProf, showPurposeEntry, visaUnk, introText, whenItems, moneyItems, purposeItems, fromItems, carCondItems, carPayItems, payItems, showPay,  showTrade: showCar && S.trade === 'yes', showPayOwn: showPay && S.pay === 'p0', scoreItems, ssnItems, tradeItems, homeKindItems, homeWhoItems, petsItems, incomeItems, goalItems, negItems, cardsItems, chanItems, chanWa: chan === 'wa', chanTg: chan === 'tg', chanCall: chan === 'call', showCar, showVisa, showVisaPick, showBiz, showMoney, showVisaMoney, visaMoneyItems, visaMoneyTitle, visaMoneyHint, bizAmtItems, bizPassItems, visaKindItems, visaNowItems, showHome, showCredit, showScore, showSsn, entryItems, lawItems, whoItems, isPlan,
-      cityLabel: isPlan ? 'В какой город или штат хотите приехать' : 'Город и штат',
+      statusItems, svcItems, profItems, showProf, profWhereItems, profFmtItems, profExpItems, showPurposeEntry, visaUnk, introText, whenItems, moneyItems, purposeItems, fromItems, carCondItems, carPayItems, payItems, showPay,  showTrade: showCar && S.trade === 'yes', showPayOwn: showPay && S.pay === 'p0', scoreItems, ssnItems, tradeItems, homeKindItems, homeWhoItems, petsItems, incomeItems, goalItems, negItems, cardsItems, chanItems, chanWa: chan === 'wa', chanTg: chan === 'tg', chanCall: chan === 'call', showCar, showVisa, showVisaPick, showBiz, showMoney, showVisaMoney, visaMoneyItems, visaMoneyTitle, visaMoneyHint, bizAmtItems, bizPassItems, visaKindItems, visaNowItems, showHome, showCredit, showScore, showSsn, entryItems, lawItems, whoItems, isPlan,
+      cityLabel: onlyProf ? 'В каком штате или городе хотите учиться' : isPlan ? 'В какой город или штат хотите приехать' : 'Город и штат',
       noText,
       verdictNo, curious: verdictNo || (!isPlan && when === 'later'),
       sentOk: sent && !verdictNo,
@@ -429,7 +434,7 @@ class Component extends DCLogic {
       canBack: step > (S.skip ? 2 : 1),
       canNext: step < 3,
       isLast: step === 3,
-      showStatus: !S.hideStatus,
+      showStatus: !S.hideStatus && !onlyProf,
       next: () => { this.setState({ step: Math.min(3, step + 1) }); setTimeout(() => this.scrollToForm(), 80); },
       back: () => { this.setState({ step: Math.max(1, step - 1) }); setTimeout(() => this.scrollToForm(), 80); },
       showOk2: !isPlan,
