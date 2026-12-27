@@ -322,7 +322,8 @@ class Component extends DCLogic {
     introText += ' Ответьте на несколько вопросов, и мы поймём, можем ли вам помочь.';
     const noUS = isPlan && svc.length > 0 && svc.every((x) => x === 'auto' || x === 'credit');
     const noWhen = isPlan && when === 'later';
-    const noMoney = isPlan && money === 'lt5';
+    const showMoney = !(svc.length > 0 && svc.every((x) => x === 'visa' || x === 'bizvisa'));
+    const noMoney = isPlan && showMoney && money === 'lt5';
     const noTour = isPlan && purpose === 'tour';
     const noLaw = isPlan && law === 'yes';
     const verdictNo = noWhen || noMoney || noLaw || noTour || noHome || noUS;
@@ -396,7 +397,7 @@ class Component extends DCLogic {
       goIn: () => this.enter('us'),
       backEntry: () => this.enter(null),
       goPlan: () => this.enter('move'),
-      statusItems, svcItems, introText, whenItems, moneyItems, purposeItems, fromItems, carCondItems, carPayItems, payItems, showPay,  showTrade: showCar && S.trade === 'yes', showPayOwn: showPay && S.pay === 'p0', scoreItems, ssnItems, tradeItems, homeKindItems, homeWhoItems, petsItems, incomeItems, goalItems, negItems, cardsItems, chanItems, chanWa: chan === 'wa', chanTg: chan === 'tg', chanCall: chan === 'call', showCar, showVisa, showBiz, bizAmtItems, bizPassItems, visaKindItems, visaNowItems, showHome, showCredit, showScore, showSsn, entryItems, lawItems, whoItems, isPlan,
+      statusItems, svcItems, introText, whenItems, moneyItems, purposeItems, fromItems, carCondItems, carPayItems, payItems, showPay,  showTrade: showCar && S.trade === 'yes', showPayOwn: showPay && S.pay === 'p0', scoreItems, ssnItems, tradeItems, homeKindItems, homeWhoItems, petsItems, incomeItems, goalItems, negItems, cardsItems, chanItems, chanWa: chan === 'wa', chanTg: chan === 'tg', chanCall: chan === 'call', showCar, showVisa, showBiz, showMoney, bizAmtItems, bizPassItems, visaKindItems, visaNowItems, showHome, showCredit, showScore, showSsn, entryItems, lawItems, whoItems, isPlan,
       cityLabel: isPlan ? 'В какой город или штат хотите приехать' : 'Город и штат',
       noText,
       verdictNo, curious: verdictNo || (!isPlan && when === 'later'),
