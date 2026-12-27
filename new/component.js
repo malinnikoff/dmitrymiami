@@ -287,7 +287,9 @@ class Component extends DCLogic {
     const homeWhoItems = mk(A([['one', 'Один'], ['two', 'Пара'], ['fam', 'Семья с детьми']]), S.hwho ?? '', 'hwho');
     const petsItems = mk(A([['no', 'Нет'], ['yes', 'Да']]), S.pets ?? '', 'pets');
     const incomeItems = mk(A([['yes', 'Да, есть'], ['no', 'Пока нет']]), S.income ?? '', 'income');
-    const visaKindItems = mk(A([['biz', 'Бизнес (вложение в бизнес)'], ['study', 'Учёба (студенческая)'], ['work', 'Работа'], ['family', 'Семья'], ['talent', 'Виза талантов'], ['unk', 'Не знаю, помогите разобраться']]), S.visaKind ?? '', 'visaKind');
+    const visaKindAll = mk(A([['work', 'Работа'], ['study', 'Учёба'], ['biz', 'Бизнес'], ['family', 'К семье в США'], ['talent', 'Таланты'], ['unk', 'Хочу остаться, не знаю как']]), S.visaKind ?? '', 'visaKind');
+    const visaKindItems = visaKindAll.slice(0, 5);
+    const visaUnk = visaKindAll[5];
     const visaNowItems = mk(A([['valid', 'Есть действующая виза'], ['ending', 'Виза заканчивается или закончилась'], ['none', 'Нет статуса']]), S.visaNow ?? '', 'visaNow');
     const chan = S.chan ?? 'wa';
     const chanItems = mk(A([['wa', 'WhatsApp'], ['tg', 'Telegram'], ['call', 'Звонок']]), chan, 'chan');
@@ -409,7 +411,7 @@ class Component extends DCLogic {
       goIn: () => this.enter('us'),
       backEntry: () => this.enter(null),
       goPlan: () => this.enter('move'),
-      statusItems, svcItems, showPurposeEntry, introText, whenItems, moneyItems, purposeItems, fromItems, carCondItems, carPayItems, payItems, showPay,  showTrade: showCar && S.trade === 'yes', showPayOwn: showPay && S.pay === 'p0', scoreItems, ssnItems, tradeItems, homeKindItems, homeWhoItems, petsItems, incomeItems, goalItems, negItems, cardsItems, chanItems, chanWa: chan === 'wa', chanTg: chan === 'tg', chanCall: chan === 'call', showCar, showVisa, showVisaPick, showBiz, showMoney, showVisaMoney, visaMoneyItems, visaMoneyTitle, visaMoneyHint, bizAmtItems, bizPassItems, visaKindItems, visaNowItems, showHome, showCredit, showScore, showSsn, entryItems, lawItems, whoItems, isPlan,
+      statusItems, svcItems, showPurposeEntry, visaUnk, introText, whenItems, moneyItems, purposeItems, fromItems, carCondItems, carPayItems, payItems, showPay,  showTrade: showCar && S.trade === 'yes', showPayOwn: showPay && S.pay === 'p0', scoreItems, ssnItems, tradeItems, homeKindItems, homeWhoItems, petsItems, incomeItems, goalItems, negItems, cardsItems, chanItems, chanWa: chan === 'wa', chanTg: chan === 'tg', chanCall: chan === 'call', showCar, showVisa, showVisaPick, showBiz, showMoney, showVisaMoney, visaMoneyItems, visaMoneyTitle, visaMoneyHint, bizAmtItems, bizPassItems, visaKindItems, visaNowItems, showHome, showCredit, showScore, showSsn, entryItems, lawItems, whoItems, isPlan,
       cityLabel: isPlan ? 'В какой город или штат хотите приехать' : 'Город и штат',
       noText,
       verdictNo, curious: verdictNo || (!isPlan && when === 'later'),
