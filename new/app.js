@@ -248,7 +248,7 @@
       const S = this.state; const chan = S.chan ?? 'wa';
       const n = this.files.length;
       const svcs = S.svc || [];
-      const onlyMe = svcs.length > 0 && svcs.every((k) => ['cons', 'auto', 'home', 'work', 'first', 'health'].indexOf(k) >= 0);
+      const onlyMe = svcs.length > 0 && svcs.every((k) => ['cons', 'auto', 'work', 'first'].indexOf(k) >= 0);
       const we = chan === 'tg' ? 'Мы напишем вам в Telegram' : chan === 'call' ? 'Мы позвоним вам' : 'Мы свяжемся с вами';
       const me = chan === 'tg' ? 'Я напишу вам в Telegram' : chan === 'call' ? 'Я позвоню вам' : 'Я свяжусь с вами';
       const thanks = S.fallback
