@@ -113,7 +113,7 @@
     routeFromUrl() {
       const to = new URLSearchParams(location.search).get('to') || (/\/check\/?$/.test(location.pathname) ? 'check' : null);
       if (!to) return;
-      const SVC = ['auto', 'home', 'credit', 'visa', 'work', 'study', 'first', 'health'];
+      const SVC = ['auto', 'home', 'credit', 'visa', 'work', 'study', 'first', 'health', 'bizvisa'];
       if (to === 'move') this.state = Object.assign(this.state, { page: 'move', status: 'plan', hideStatus: true, svc: ['cons'] });
       else if (to === 'us') this.state = Object.assign(this.state, { page: 'us', status: 'in', hideStatus: true, svc: [] });
       else if (SVC.indexOf(to) >= 0) this.state = Object.assign(this.state, { page: 'us', status: 'in', hideStatus: true, svc: [to], detail: to });
@@ -177,11 +177,11 @@
       const S = this.state; const rv = this.renderVals();
       const c = this.contact('f'); const L = []; const B = [];
       const E = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      const TYPES = { auto: '🚗 Машина', home: '🏠 Жильё', credit: '💳 Кредитная история', visa: '🛂 Визы', work: '💼 Работа', study: '🎓 Учёба', first: '🧭 Первые недели', health: '🩺 Медицина и страховка', cons: '📞 Консультация' };
+      const TYPES = { auto: '🚗 Машина', home: '🏠 Жильё', credit: '💳 Кредитная история', visa: '🛂 Визы', bizvisa: '💼 Бизнес-визы', work: '💼 Работа', study: '🎓 Учёба', first: '🧭 Первые недели', health: '🩺 Медицина и страховка', cons: '📞 Консультация' };
       const tp = (S.svc || []).map((k) => TYPES[k]).filter(Boolean);
       L.push(rv.curious ? '<b>👀 ЛЮБОПЫТНО</b>' : '<b>🔥 ГОРЯЧАЯ ЗАЯВКА</b>');
       L.push('<b>' + E(tp.length ? tp.join(' + ') : (S.status === 'plan' ? '✈️ Переезд' : '🆕 Заявка')) + '</b>');
-      if ((S.svc || []).some((k) => k === 'first' || k === 'health')) L.push('⚠️ Нет партнёра: ответить лично, подобрать человека');
+      if ((S.svc || []).some((k) => ['first', 'health', 'visa', 'bizvisa'].indexOf(k) >= 0)) L.push((S.svc || []).some((k) => k === 'visa' || k === 'bizvisa') ? '⚠️ Нет партнёра: подобрать адвоката, ответить лично' : '⚠️ Нет партнёра: ответить лично, подобрать человека');
       L.push('');
       L.push('<b>' + E((this.vals.nm || '').trim()) + '</b>');
       L.push(E(CHAN[c.chan]) + ': ' + E(c.value));
@@ -247,10 +247,11 @@
       const v = super.renderVals();
       const S = this.state; const chan = S.chan ?? 'wa';
       const n = this.files.length;
-      const noPartner = (S.svc || []).some((k) => k === 'first' || k === 'health');
+      const noPartner = (S.svc || []).some((k) => ['first', 'health', 'visa', 'bizvisa'].indexOf(k) >= 0);
+      const onlyLaw = (S.svc || []).length > 0 && (S.svc || []).every((k) => k === 'visa' || k === 'bizvisa');
       const thanks = S.fallback
         ? 'Откроется чат со мной. Нажмите «Отправить», и заявка придёт ко мне.'
-        : noPartner ? 'Заявка принята. Я подберу человека по вашему вопросу и вернусь к вам с ответом в течение нескольких дней.'
+        : noPartner ? (onlyLaw ? 'Заявка принята. Я подберу адвоката по вашему вопросу и вернусь к вам с ответом в течение нескольких дней.' : 'Заявка принята. Я подберу человека по вашему вопросу и вернусь к вам с ответом в течение нескольких дней.')
         : chan === 'tg' ? 'Заявка принята. Я напишу вам в Telegram в течение 24 часов.' : 'Заявка принята. Я позвоню вам в течение 24 часов.';
       return Object.assign(v, {
         photoLabel: n ? 'Выбрано фото: ' + n + '. Добавить ещё' : 'Добавить фото',

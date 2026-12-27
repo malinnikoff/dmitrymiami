@@ -239,6 +239,9 @@ html{-webkit-text-size-adjust:100%}
 <sc-if value="{{ d.isCons }}" hint-placeholder-val="{{ false }}">
 <button type="button" onClick="{{ closeDetail }}" style="min-height:48px;padding:6px 12px;border:0;background:transparent;color:#374151;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-wrap:balance">Не нужна консультация? Выберите услугу и оставьте бесплатную заявку</button>
 </sc-if>
+<sc-if value="{{ d.hasAlt }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ openAlt }}" style="min-height:48px;padding:6px 12px;border:0;background:transparent;color:#374151;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-wrap:balance">{{ d.alt }}</button>
+</sc-if>
 <div style="font-size:14px;color:#6B7280;text-align:center;text-wrap:balance">{{ d.note }}</div>
 </div>
 </div>
@@ -309,11 +312,11 @@ html{-webkit-text-size-adjust:100%}
 <div style="padding:0 4px 8px;display:flex;flex-direction:column;gap:6px"><h2 style="margin:0;font-family:'Unbounded','Inter',sans-serif;font-size:19px;line-height:1.25;font-weight:700;letter-spacing:-.01em">С чем помогаем</h2><div style="font-size:15px;color:#6B7280">Выберите, с чем нужна помощь</div></div>
 <button type="button" class="row" onClick="{{ pickCons }}" style="display:flex;align-items:center;gap:14px;padding:14px 18px;border:1.5px solid #0A0A0A;border-radius:18px;background:#FFFFFF;color:#0A0A0A;text-align:left">
 <span style="flex:none;width:44px;height:44px;border-radius:22px;background:#0E9F8E;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
-<span style="flex:1"><span style="display:block;font-size:18px;font-weight:700">Личная консультация</span><span style="display:block;font-size:15px;color:#6B7280">Час по видео в Zoom</span></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+<span style="flex:1"><span style="display:block;font-size:18px;font-weight:700">Личная консультация</span><span style="display:block;font-size:15px;color:#6B7280">Про жизнь и переезд. Час в Zoom</span></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
 </button>
 <button type="button" class="row" onClick="{{ pickVisa }}" style="display:flex;align-items:center;gap:14px;padding:14px 18px;border:1.5px solid #0A0A0A;border-radius:18px;background:#FFFFFF;color:#0A0A0A;text-align:left">
 <span style="flex:none;width:44px;height:44px;border-radius:22px;background:#60A5FA;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/></svg></span>
-<span style="flex:1"><span style="display:block;font-size:18px;font-weight:700">Документы и визы</span><span style="display:block;font-size:15px;color:#6B7280">Адвокат разберёт вашу ситуацию</span></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+<span style="flex:1"><span style="display:block;font-size:18px;font-weight:700">Документы и визы</span><span style="display:block;font-size:15px;color:#6B7280">Визы и документы разбирает адвокат</span></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
 </button>
 <div style="border:1.5px solid #0A0A0A;border-radius:18px;background:#FFFFFF;overflow:hidden">
 <button type="button" class="row" onClick="{{ toggleHelp }}" aria-expanded="{{ helpExpanded }}" style="width:100%;display:flex;align-items:center;gap:14px;padding:14px 18px;border:0;background:transparent;color:#0A0A0A;text-align:left">
@@ -448,6 +451,26 @@ html{-webkit-text-size-adjust:100%}
 <div style="font-weight:700;font-size:17px">Какой сейчас статус в США?</div>
 <div style="display:flex;flex-wrap:wrap;gap:10px">
 <sc-for list="{{ visaNowItems }}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height:44px;padding:0 16px;border-radius:14px;font-size:15px;font-weight:600;border:1.5px solid #0A0A0A;background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ showBiz }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="font-weight:700;font-size:17px">Паспорт какой страны у вас?</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{ bizPassItems }}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height:44px;padding:0 16px;border-radius:14px;font-size:15px;font-weight:600;border:1.5px solid #0A0A0A;background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ showBiz }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="font-weight:700;font-size:17px">Сколько готовы вложить в бизнес в США?</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{ bizAmtItems }}" as="c" hint-placeholder-count="4">
 <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height:44px;padding:0 16px;border-radius:14px;font-size:15px;font-weight:600;border:1.5px solid #0A0A0A;background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</button>
 </sc-for>
 </div>
@@ -724,7 +747,7 @@ html{-webkit-text-size-adjust:100%}
 <h2 style="margin:0 0 8px;font-family:'Unbounded','Inter',sans-serif;font-size:19px;line-height:1.25;font-weight:700;letter-spacing:-.01em">Частые вопросы</h2>
 <div style="border-top:1.5px solid #E5E7EB">
 <details style="border-bottom:1.5px solid #E5E7EB"><summary>Сколько это стоит?</summary><p style="margin:0 0 16px;color:#6B7280">Ответы на вопросы бесплатные. Если понадобится платная консультация, цену назову до того, как вы согласитесь.</p></details>
-<details style="border-bottom:1.5px solid #E5E7EB"><summary>Вы сами оформляете визы?</summary><p style="margin:0 0 16px;color:#6B7280">Юридическую часть ведут иммиграционные юристы нашей команды. Я сам не юрист.</p></details>
+<details style="border-bottom:1.5px solid #E5E7EB"><summary>Вы сами оформляете визы?</summary><p style="margin:0 0 16px;color:#6B7280">Нет. Визы и документы разбирает адвокат, партнёр, с которым я работаю. Я сам не юрист.</p></details>
 <details style="border-bottom:1.5px solid #E5E7EB"><summary>Почему вам можно доверять?</summary><p style="margin:0 0 16px;color:#6B7280">Я гражданин США, живу здесь 12 лет и знаю этот путь изнутри. У меня большой опыт и хорошая репутация. Свою жизнь в США я показываю в соцсетях как есть.</p></details>
 <details style="border-bottom:1.5px solid #E5E7EB"><summary>Вы гарантируете результат?</summary><p style="margin:0 0 16px;color:#6B7280">Нет. Результат зависит от вашего случая. Мы ведём вас до результата, а решение всегда за вами.</p></details>
 <details style="border-bottom:1.5px solid #E5E7EB"><summary>Кто мне ответит?</summary><p style="margin:0 0 16px;color:#6B7280">Сначала я позвоню вам в течение 24 часов. Дальше мы ведём ваше дело вместе, и сроки по вашему вопросу назовём сразу.</p></details>
@@ -750,9 +773,9 @@ html{-webkit-text-size-adjust:100%}
 </div>
 </div>
 </template>
-<script src="config.js?v=1798389100"></script>
-<script src="engine.js?v=1798389100"></script>
-<script src="component.js?v=1798389100"></script>
-<script src="app.js?v=1798389100"></script>
+<script src="config.js?v=1798392910"></script>
+<script src="engine.js?v=1798392910"></script>
+<script src="component.js?v=1798392910"></script>
+<script src="app.js?v=1798392910"></script>
 </body>
 </html>
