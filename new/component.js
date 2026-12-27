@@ -269,7 +269,8 @@ class Component extends DCLogic {
     const purpose = S.purpose ?? 'live';
     const entry = S.entry ?? 'have';
     const law = S.law ?? 'no';
-    const who = S.who ?? 'one';
+    const whoRaw = S.who ?? 'one';
+    const who = (S.visaKind === 'family' && svc.includes('visa') && whoRaw === 'one') ? 'fam' : whoRaw;
     const mk = (arr, cur, key) => arr.map((x) => ({ label: (cur === x.id ? '✓ ' : '') + x.label, on: cur === x.id, ...this.pill(cur === x.id), pick: () => this.setState({ [key]: x.id }) }));
     const moneyItems = mk([{ id: 'lt5', label: 'Меньше $5,000' }, { id: 'm5', label: '$5,000-$10,000' }, { id: 'm10', label: '$10,000-$20,000' }, { id: 'm20', label: 'Больше $20,000' }, { id: 'other', label: 'Платит кто-то другой' }], money, 'money');
     const purposeItems = mk([{ id: 'live', label: 'Переехать жить' }, { id: 'tour', label: 'Приехать туристом' }], purpose, 'purpose');
@@ -300,12 +301,13 @@ class Component extends DCLogic {
     const showVisa = !isPlan && svc.includes('visa');
     const showVisaPick = svc.includes('visa');
     const vk = S.visaKind ?? '';
-    const showVisaMoney = svc.includes('visa') && !!vk && vk !== 'biz';
+    const visaOnly = svc.length > 0 && svc.every((x) => x === 'visa');
+    const showVisaMoney = visaOnly && !!vk && vk !== 'biz';
     const isStudy = vk === 'study';
     const isTalent = vk === 'talent';
     const visaMoneyItems = mk(A(isStudy ? [['m1', 'До $30 тысяч'], ['m2', '$30-50 тысяч'], ['m3', '$50-80 тысяч'], ['m4', 'Больше $80 тысяч']] : isTalent ? [['m1', 'До $15 тысяч'], ['m2', '$15-30 тысяч'], ['m3', '$30-60 тысяч'], ['m4', 'Больше $60 тысяч']] : [['m1', 'До $10 тысяч'], ['m2', '$10-25 тысяч'], ['m3', '$25-50 тысяч'], ['m4', 'Больше $50 тысяч']]), S.visaMoney ?? '', 'visaMoney');
-    const visaMoneyTitle = isStudy ? 'Сколько денег у вас есть на учёбу в США?' : 'Сколько денег у вас есть на оформление визы и переезд?';
-    const visaMoneyHint = isStudy ? 'Обучение за первый год, сборы и жильё. Сумма на всех, кто едет с вами' : 'Адвокат, сборы и первые месяцы жизни в США. Сумма на всех, кто едет с вами';
+    const visaMoneyTitle = isStudy ? 'Сколько денег у вас есть на учёбу в США?' : (status === 'plan' ? 'Сколько денег у вас есть на оформление визы и переезд?' : 'Сколько денег у вас есть на оформление визы?');
+    const visaMoneyHint = isStudy ? 'Обучение за первый год, сборы и жильё. Сумма на всех, кто едет с вами' : (status === 'plan' ? 'Адвокат, сборы и первые месяцы жизни в США. Сумма на всех, кто едет с вами' : 'Адвокат, сборы и жизнь на время оформления. Сумма на всех членов семьи');
     const showBiz = (svc.includes('visa') && S.visaKind === 'biz') || svc.includes('bizvisa');
     const bizAmtItems = mk(A([['b1', 'До $50 тысяч'], ['b2', '$50-100 тысяч'], ['b3', '$100-500 тысяч'], ['b4', 'Больше $500 тысяч'], ['b0', 'Пока не знаю']]), S.bizAmt ?? '', 'bizAmt');
     const bizPassItems = mk(A([['ua', 'Украина'], ['ru', 'Россия'], ['kz', 'Казахстан'], ['oth', 'Другая страна']]), S.bizPass ?? '', 'bizPass');
@@ -314,7 +316,8 @@ class Component extends DCLogic {
     const showPay = showCar && S.carPay !== 'cash';
     const showScore = showCredit || (showCar && financed);
     const showSsn = showCredit || showHome || (showCar && financed);
-    const whoItems = mk([{ id: 'one', label: 'Один' }, { id: 'fam', label: 'С мужем или женой' }, { id: 'kids', label: 'Семья с детьми' }], who, 'who');
+    const whoItems = mk((vk === 'family' && svc.includes('visa')) ? [{ id: 'fam', label: 'С мужем или женой' }, { id: 'kids', label: 'Семья с детьми' }] : [{ id: 'one', label: 'Один' }, { id: 'fam', label: 'С мужем или женой' }, { id: 'kids', label: 'Семья с детьми' }], who, 'who');
+    const showPurposeEntry = !visaOnly;
     const svcP = svc.filter((x) => x !== 'auto' && x !== 'credit');
     const noHome = isPlan && svcP.length > 0 && svcP.every((x) => x === 'home') && when !== 'm3' && when !== 'later';
     let introText = 'Мы работаем с теми, кто уже в США или переезжает в ближайший год.';
@@ -332,9 +335,8 @@ class Component extends DCLogic {
     const noWhen = isPlan && when === 'later';
     const showMoney = !(svc.length > 0 && svc.every((x) => x === 'visa' || x === 'bizvisa'));
     const noMoney = isPlan && showMoney && (money === 'lt5' || (money === 'm5' && who !== 'one'));
-    const noTour = isPlan && purpose === 'tour';
+    const noTour = isPlan && !visaOnly && purpose === 'tour';
     const noLaw = isPlan && law === 'yes';
-    const visaOnly = svc.length > 0 && svc.every((x) => x === 'visa');
     const noVisaMoney = visaOnly && ((showBiz && (S.bizAmt === 'b1' || S.bizAmt === 'b2')) || (showVisaMoney && S.visaMoney === 'm1'));
     const verdictNo = noWhen || noMoney || noLaw || noTour || noHome || noUS || noVisaMoney;
     const reasons = [];
@@ -407,7 +409,7 @@ class Component extends DCLogic {
       goIn: () => this.enter('us'),
       backEntry: () => this.enter(null),
       goPlan: () => this.enter('move'),
-      statusItems, svcItems, introText, whenItems, moneyItems, purposeItems, fromItems, carCondItems, carPayItems, payItems, showPay,  showTrade: showCar && S.trade === 'yes', showPayOwn: showPay && S.pay === 'p0', scoreItems, ssnItems, tradeItems, homeKindItems, homeWhoItems, petsItems, incomeItems, goalItems, negItems, cardsItems, chanItems, chanWa: chan === 'wa', chanTg: chan === 'tg', chanCall: chan === 'call', showCar, showVisa, showVisaPick, showBiz, showMoney, showVisaMoney, visaMoneyItems, visaMoneyTitle, visaMoneyHint, bizAmtItems, bizPassItems, visaKindItems, visaNowItems, showHome, showCredit, showScore, showSsn, entryItems, lawItems, whoItems, isPlan,
+      statusItems, svcItems, showPurposeEntry, introText, whenItems, moneyItems, purposeItems, fromItems, carCondItems, carPayItems, payItems, showPay,  showTrade: showCar && S.trade === 'yes', showPayOwn: showPay && S.pay === 'p0', scoreItems, ssnItems, tradeItems, homeKindItems, homeWhoItems, petsItems, incomeItems, goalItems, negItems, cardsItems, chanItems, chanWa: chan === 'wa', chanTg: chan === 'tg', chanCall: chan === 'call', showCar, showVisa, showVisaPick, showBiz, showMoney, showVisaMoney, visaMoneyItems, visaMoneyTitle, visaMoneyHint, bizAmtItems, bizPassItems, visaKindItems, visaNowItems, showHome, showCredit, showScore, showSsn, entryItems, lawItems, whoItems, isPlan,
       cityLabel: isPlan ? 'В какой город или штат хотите приехать' : 'Город и штат',
       noText,
       verdictNo, curious: verdictNo || (!isPlan && when === 'later'),
