@@ -247,13 +247,18 @@
       const v = super.renderVals();
       const S = this.state; const chan = S.chan ?? 'wa';
       const n = this.files.length;
-      const noPartner = (S.svc || []).some((k) => ['first', 'health', 'visa', 'bizvisa'].indexOf(k) >= 0);
-      const onlyLaw = (S.svc || []).length > 0 && (S.svc || []).every((k) => k === 'visa' || k === 'bizvisa');
+      const svcs = S.svc || [];
+      const noPartner = svcs.some((k) => ['first', 'health', 'visa', 'bizvisa'].indexOf(k) >= 0);
+      const onlyLaw = svcs.length > 0 && svcs.every((k) => k === 'visa' || k === 'bizvisa');
+      const hasPartner = svcs.some((k) => ['first', 'health', 'visa', 'bizvisa', 'cons'].indexOf(k) < 0);
+      const mgr = chan === 'tg' ? 'Мой менеджер напишет вам в Telegram' : chan === 'call' ? 'Мой менеджер позвонит вам' : 'Мой менеджер свяжется с вами';
+      const me = chan === 'tg' ? 'Я напишу вам в Telegram' : chan === 'call' ? 'Я позвоню вам' : 'Я свяжусь с вами';
       const thanks = S.fallback
         ? 'Откроется чат со мной. Нажмите «Отправить», и заявка придёт ко мне.'
+        : svcs.indexOf('cons') >= 0 ? 'Заявка принята. ' + me + ' в течение 48 часов.'
+        : noPartner && hasPartner ? 'Заявка принята. ' + mgr + ' в течение рабочего дня, а по остальным вопросам я вернусь к вам с ответом в течение нескольких дней.'
         : noPartner ? (onlyLaw ? 'Заявка принята. Я подберу адвоката по вашему вопросу и вернусь к вам с ответом в течение нескольких дней.' : 'Заявка принята. Я подберу человека по вашему вопросу и вернусь к вам с ответом в течение нескольких дней.')
-        : (S.svc || []).indexOf('cons') >= 0 ? (chan === 'tg' ? 'Заявка принята. Я напишу вам в Telegram в течение 24 часов.' : 'Заявка принята. Я позвоню вам в течение 24 часов.')
-        : chan === 'tg' ? 'Заявка принята. Мой менеджер напишет вам в Telegram в течение 24 часов.' : 'Заявка принята. Мой менеджер свяжется с вами в течение 24 часов.';
+        : 'Заявка принята. ' + mgr + ' в течение рабочего дня.';
       return Object.assign(v, {
         photoLabel: n ? 'Выбрано фото: ' + n + '. Добавить ещё' : 'Добавить фото',
         thanksText: thanks,
