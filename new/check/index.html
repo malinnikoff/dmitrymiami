@@ -205,6 +205,16 @@ html{-webkit-text-size-adjust:100%}
 <div style="background:#F5F5F5;border:1.5px solid #CBD0D8;border-radius:16px;padding:16px 8px;display:flex;align-items:center"><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center"><span style="font-size:22px;font-weight:700;line-height:1.2">1 час</span><span style="font-size:15px;line-height:1.3;color:#6B7280">Видео в Zoom</span></div><div style="width:1.5px;align-self:stretch;background:#D1D5DB"></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center"><span style="font-size:22px;font-weight:700;line-height:1.2">$150</span><span style="font-size:15px;line-height:1.3;color:#6B7280">Стоимость</span></div></div>
 </sc-if>
 <div style="background:#FFF6BF;border:1.5px solid #EBD97A;border-radius:16px;padding:18px 20px;font-size:17px;line-height:1.45;text-wrap:balance"><span style="font-weight:800">Знакомо? </span>{{ d.pain }}</div>
+<sc-if value="{{ d.isProf }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-family:'Unbounded','Inter',sans-serif;font-size:19px;line-height:1.25;font-weight:700;letter-spacing:-.01em">Чему можно научиться</h2>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ d.profs }}" as="g" hint-placeholder-count="8">
+<span style="padding:10px 14px;border:1.5px solid #DCE3EE;border-radius:12px;background:#F2F6FC;color:#0A0A0A;font-size:16px;font-weight:600;line-height:1.3">{{ g.text }}</span>
+</sc-for>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{ d.notCons }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-direction:column;gap:16px">
 <h2 style="margin:0;font-family:'Unbounded','Inter',sans-serif;font-size:19px;line-height:1.25;font-weight:700;letter-spacing:-.01em">Что вы получите</h2>
@@ -301,6 +311,10 @@ html{-webkit-text-size-adjust:100%}
 <button type="button" class="row" onClick="{{ pickWork }}" style="display:flex;align-items:center;gap:14px;padding:14px 18px;border:1.5px solid #0A0A0A;border-radius:18px;background:#FFFFFF;color:#0A0A0A;text-align:left">
 <span style="flex:none;width:44px;height:44px;border-radius:22px;background:#60A5FA;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg></span>
 <span style="flex:1"><span style="display:block;font-size:18px;font-weight:700">Работа и профессия</span><span style="display:block;font-size:15px;color:#6B7280">Поможем найти работу по специальности или освоить новую профессию.</span></span>
+</button>
+<button type="button" class="row" onClick="{{ pickProf }}" style="display:flex;align-items:center;gap:14px;padding:14px 18px;border:1.5px solid #0A0A0A;border-radius:18px;background:#FFFFFF;color:#0A0A0A;text-align:left">
+<span style="flex:none;width:44px;height:44px;border-radius:22px;background:#34D399;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+<span style="flex:1"><span style="display:block;font-size:18px;font-weight:700">Обучение профессии</span><span style="display:block;font-size:15px;color:#6B7280">Подберём, где и у кого пройти обучение в Майами.</span></span>
 </button>
 </div>
 </sc-if>
@@ -797,9 +811,9 @@ html{-webkit-text-size-adjust:100%}
 </div>
 </div>
 </template>
-<script src="config.js?v=1798404039"></script>
-<script src="engine.js?v=1798404039"></script>
-<script src="component.js?v=1798404039"></script>
-<script src="app.js?v=1798404039"></script>
+<script src="config.js?v=1798404288"></script>
+<script src="engine.js?v=1798404288"></script>
+<script src="component.js?v=1798404288"></script>
+<script src="app.js?v=1798404288"></script>
 </body>
 </html>
