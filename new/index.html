@@ -403,6 +403,16 @@ html{-webkit-text-size-adjust:100%}
 </div>
 </div>
 </sc-if>
+<sc-if value="{{ isPlan }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="font-weight:700;font-size:17px">С кем переезжаете?</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{ whoItems }}" as="c" hint-placeholder-count="3">
+<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height:44px;padding:0 16px;border-radius:14px;font-size:15px;font-weight:600;border:1.5px solid #0A0A0A;background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{ showVisaMoney }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:10px">
 <div style="display:flex;flex-direction:column;gap:4px"><div style="font-weight:700;font-size:17px">{{ visaMoneyTitle }}</div><div style="color:#6B7280;font-size:15px">{{ visaMoneyHint }}</div></div>
@@ -433,14 +443,6 @@ html{-webkit-text-size-adjust:100%}
 </div>
 </div>
 </sc-if>
-<div style="display:flex;flex-direction:column;gap:10px">
-<div style="font-weight:700;font-size:17px">С кем переезжаете?</div>
-<div style="display:flex;flex-wrap:wrap;gap:10px">
-<sc-for list="{{ whoItems }}" as="c" hint-placeholder-count="3">
-<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height:44px;padding:0 16px;border-radius:14px;font-size:15px;font-weight:600;border:1.5px solid #0A0A0A;background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</button>
-</sc-for>
-</div>
-</div>
 <sc-if value="{{ showMoney }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-direction:column;gap:10px">
 <div style="display:flex;flex-direction:column;gap:4px"><div style="font-weight:700;font-size:17px">Сколько денег у вас есть на переезд и первые месяцы жизни в США?</div><div style="color:#6B7280;font-size:15px">Для примера: однокомнатная квартира в Майами стоит около $2,500 в месяц.</div></div>
@@ -786,9 +788,9 @@ html{-webkit-text-size-adjust:100%}
 </div>
 </div>
 </template>
-<script src="config.js?v=1798395725"></script>
-<script src="engine.js?v=1798395725"></script>
-<script src="component.js?v=1798395725"></script>
-<script src="app.js?v=1798395725"></script>
+<script src="config.js?v=1798395903"></script>
+<script src="engine.js?v=1798395903"></script>
+<script src="component.js?v=1798395903"></script>
+<script src="app.js?v=1798395903"></script>
 </body>
 </html>
