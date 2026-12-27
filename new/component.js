@@ -256,7 +256,6 @@ class Component extends DCLogic {
       { id: 'credit', label: 'Кредитная история' },
       { id: 'visa', label: 'Визы и документы' },
       { id: 'study', label: 'Учёба в США' },
-      { id: 'first', label: 'Первые недели' },
       { id: 'health', label: 'Медицина и страховка' },
       { id: 'work', label: 'Работа и профессия' },
       { id: 'other', label: 'Другое' }
@@ -406,7 +405,6 @@ class Component extends DCLogic {
       pickVisa: () => this.openDetail('visa'),
       pickWork: () => this.openDetail('work'),
       pickStudy: () => this.openDetail('study'),
-      pickFirst: () => this.openDetail('first'),
       pickHealth: () => this.openDetail('health'),
       passX: 'calc((100% - 44px) * ' + p.toFixed(3) + ')',
       roadFill: 'calc((100% - 0px) * ' + p.toFixed(3) + ' + 8px)',
