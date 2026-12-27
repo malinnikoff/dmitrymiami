@@ -257,6 +257,8 @@
       return Object.assign(v, {
         photoLabel: n ? 'Выбрано фото: ' + n + '. Добавить ещё' : 'Добавить фото',
         thanksText: thanks,
+        showChecklist: S.status === 'plan' || svcs.indexOf('cons') >= 0,
+        noChecklist: !(S.status === 'plan' || svcs.indexOf('cons') >= 0),
         sendErr: S.sendErr || '',
         submitLabel: S.sending ? 'Отправляю…' : 'Отправить ответы',
         bookLabel: S.sending ? 'Отправляю…' : 'Отправить запрос',
