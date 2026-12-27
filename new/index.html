@@ -382,6 +382,36 @@ html{-webkit-text-size-adjust:100%}
 </div>
 </div>
 </sc-if>
+<sc-if value="{{ showBiz }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="font-weight:700;font-size:17px">Паспорт какой страны у вас?</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{ bizPassItems }}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height:44px;padding:0 16px;border-radius:14px;font-size:15px;font-weight:600;border:1.5px solid #0A0A0A;background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ showBiz }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="font-weight:700;font-size:17px">Сколько готовы вложить в бизнес в США?</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{ bizAmtItems }}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height:44px;padding:0 16px;border-radius:14px;font-size:15px;font-weight:600;border:1.5px solid #0A0A0A;background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ showVisaMoney }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;flex-direction:column;gap:4px"><div style="font-weight:700;font-size:17px">{{ visaMoneyTitle }}</div><div style="color:#6B7280;font-size:15px">{{ visaMoneyHint }}</div></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{ visaMoneyItems }}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height:44px;padding:0 16px;border-radius:14px;font-size:15px;font-weight:600;border:1.5px solid #0A0A0A;background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
 <div style="display:flex;flex-direction:column;gap:10px">
 <div style="font-weight:700;font-size:17px">Когда планируете?</div>
 <div style="display:flex;flex-wrap:wrap;gap:10px">
@@ -449,26 +479,6 @@ html{-webkit-text-size-adjust:100%}
 <div style="font-weight:700;font-size:17px">Какой сейчас статус в США?</div>
 <div style="display:flex;flex-wrap:wrap;gap:10px">
 <sc-for list="{{ visaNowItems }}" as="c" hint-placeholder-count="4">
-<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height:44px;padding:0 16px;border-radius:14px;font-size:15px;font-weight:600;border:1.5px solid #0A0A0A;background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</button>
-</sc-for>
-</div>
-</div>
-</sc-if>
-<sc-if value="{{ showBiz }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;flex-direction:column;gap:10px">
-<div style="font-weight:700;font-size:17px">Паспорт какой страны у вас?</div>
-<div style="display:flex;flex-wrap:wrap;gap:10px">
-<sc-for list="{{ bizPassItems }}" as="c" hint-placeholder-count="4">
-<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height:44px;padding:0 16px;border-radius:14px;font-size:15px;font-weight:600;border:1.5px solid #0A0A0A;background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</button>
-</sc-for>
-</div>
-</div>
-</sc-if>
-<sc-if value="{{ showBiz }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;flex-direction:column;gap:10px">
-<div style="font-weight:700;font-size:17px">Сколько готовы вложить в бизнес в США?</div>
-<div style="display:flex;flex-wrap:wrap;gap:10px">
-<sc-for list="{{ bizAmtItems }}" as="c" hint-placeholder-count="4">
 <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height:44px;padding:0 16px;border-radius:14px;font-size:15px;font-weight:600;border:1.5px solid #0A0A0A;background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</button>
 </sc-for>
 </div>
@@ -771,9 +781,9 @@ html{-webkit-text-size-adjust:100%}
 </div>
 </div>
 </template>
-<script src="config.js?v=1798393534"></script>
-<script src="engine.js?v=1798393534"></script>
-<script src="component.js?v=1798393534"></script>
-<script src="app.js?v=1798393534"></script>
+<script src="config.js?v=1798394043"></script>
+<script src="engine.js?v=1798394043"></script>
+<script src="component.js?v=1798394043"></script>
+<script src="app.js?v=1798394043"></script>
 </body>
 </html>

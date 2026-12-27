@@ -299,6 +299,12 @@ class Component extends DCLogic {
     const showCar = !isPlan && svc.includes('auto');
     const showVisa = !isPlan && svc.includes('visa');
     const showVisaPick = svc.includes('visa');
+    const vk = S.visaKind ?? '';
+    const showVisaMoney = svc.includes('visa') && !!vk && vk !== 'biz';
+    const isStudy = vk === 'study';
+    const visaMoneyItems = mk(A(isStudy ? [['m1', 'До $20 тысяч'], ['m2', '$20-40 тысяч'], ['m3', '$40-80 тысяч'], ['m4', 'Больше $80 тысяч']] : [['m1', 'До $10 тысяч'], ['m2', '$10-25 тысяч'], ['m3', '$25-50 тысяч'], ['m4', 'Больше $50 тысяч']]), S.visaMoney ?? '', 'visaMoney');
+    const visaMoneyTitle = isStudy ? 'Сколько денег у вас есть на учёбу в США?' : 'Сколько денег у вас есть на оформление визы и переезд?';
+    const visaMoneyHint = isStudy ? 'Обучение за первый год, сборы и жильё' : 'Адвокат, сборы и первые месяцы жизни в США';
     const showBiz = (svc.includes('visa') && S.visaKind === 'biz') || svc.includes('bizvisa');
     const bizAmtItems = mk(A([['b1', 'До $50 тысяч'], ['b2', '$50-100 тысяч'], ['b3', '$100-500 тысяч'], ['b4', 'Больше $500 тысяч'], ['b0', 'Пока не знаю']]), S.bizAmt ?? '', 'bizAmt');
     const bizPassItems = mk(A([['ua', 'Украина'], ['ru', 'Россия'], ['kz', 'Казахстан'], ['oth', 'Другая страна']]), S.bizPass ?? '', 'bizPass');
@@ -327,8 +333,11 @@ class Component extends DCLogic {
     const noMoney = isPlan && showMoney && money === 'lt5';
     const noTour = isPlan && purpose === 'tour';
     const noLaw = isPlan && law === 'yes';
-    const verdictNo = noWhen || noMoney || noLaw || noTour || noHome || noUS;
+    const visaOnly = svc.length > 0 && svc.every((x) => x === 'visa');
+    const noVisaMoney = visaOnly && ((showBiz && (S.bizAmt === 'b1' || S.bizAmt === 'b2')) || (showVisaMoney && S.visaMoney === 'm1'));
+    const verdictNo = noWhen || noMoney || noLaw || noTour || noHome || noUS || noVisaMoney;
     const reasons = [];
+    if (noVisaMoney) reasons.push(showBiz ? 'для бизнес-визы обычно нужно вложить от $100 тысяч, а у вас сейчас меньше' : isStudy ? 'для учёбы нужно показать деньги хотя бы на первый год, а у вас сейчас меньше $20 тысяч' : 'для такой визы нужно хотя бы $10 тысяч на адвоката, сборы и первые месяцы жизни в США, а у вас сейчас меньше');
     if (noTour) reasons.push('мы помогаем тем, кто переезжает жить, а с поездками в качестве туриста не помогаем');
     if (noLaw) reasons.push('при судимости или запрете на въезд нужен иммиграционный юрист, а такие случаи мы не берём');
     if (noUS) reasons.push('машину и кредитную историю мы делаем только тем, кто уже живёт в США');
@@ -397,7 +406,7 @@ class Component extends DCLogic {
       goIn: () => this.enter('us'),
       backEntry: () => this.enter(null),
       goPlan: () => this.enter('move'),
-      statusItems, svcItems, introText, whenItems, moneyItems, purposeItems, fromItems, carCondItems, carPayItems, payItems, showPay,  showTrade: showCar && S.trade === 'yes', showPayOwn: showPay && S.pay === 'p0', scoreItems, ssnItems, tradeItems, homeKindItems, homeWhoItems, petsItems, incomeItems, goalItems, negItems, cardsItems, chanItems, chanWa: chan === 'wa', chanTg: chan === 'tg', chanCall: chan === 'call', showCar, showVisa, showVisaPick, showBiz, showMoney, bizAmtItems, bizPassItems, visaKindItems, visaNowItems, showHome, showCredit, showScore, showSsn, entryItems, lawItems, whoItems, isPlan,
+      statusItems, svcItems, introText, whenItems, moneyItems, purposeItems, fromItems, carCondItems, carPayItems, payItems, showPay,  showTrade: showCar && S.trade === 'yes', showPayOwn: showPay && S.pay === 'p0', scoreItems, ssnItems, tradeItems, homeKindItems, homeWhoItems, petsItems, incomeItems, goalItems, negItems, cardsItems, chanItems, chanWa: chan === 'wa', chanTg: chan === 'tg', chanCall: chan === 'call', showCar, showVisa, showVisaPick, showBiz, showMoney, showVisaMoney, visaMoneyItems, visaMoneyTitle, visaMoneyHint, bizAmtItems, bizPassItems, visaKindItems, visaNowItems, showHome, showCredit, showScore, showSsn, entryItems, lawItems, whoItems, isPlan,
       cityLabel: isPlan ? 'В какой город или штат хотите приехать' : 'Город и штат',
       noText,
       verdictNo, curious: verdictNo || (!isPlan && when === 'later'),
