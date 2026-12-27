@@ -272,7 +272,7 @@ class Component extends DCLogic {
     const whoRaw = S.who ?? 'one';
     const who = (S.visaKind === 'family' && svc.includes('visa') && whoRaw === 'one') ? 'fam' : whoRaw;
     const mk = (arr, cur, key) => arr.map((x) => ({ label: (cur === x.id ? '✓ ' : '') + x.label, on: cur === x.id, ...this.pill(cur === x.id), pick: () => this.setState({ [key]: x.id }) }));
-    const moneyItems = mk([{ id: 'lt5', label: 'Меньше $5,000' }, { id: 'm5', label: '$5,000-$10,000' }, { id: 'm10', label: '$10,000-$20,000' }, { id: 'm20', label: 'Больше $20,000' }, { id: 'other', label: 'Платит кто-то другой' }], money, 'money');
+    const moneyItems = mk(who === 'kids' ? [{ id: 'k1', label: 'Меньше $15,000' }, { id: 'k2', label: '$15,000-$30,000' }, { id: 'k3', label: 'Больше $30,000' }, { id: 'other', label: 'Платит кто-то другой' }] : who === 'fam' ? [{ id: 'f1', label: 'Меньше $10,000' }, { id: 'f2', label: '$10,000-$20,000' }, { id: 'f3', label: 'Больше $20,000' }, { id: 'other', label: 'Платит кто-то другой' }] : [{ id: 'lt5', label: 'Меньше $5,000' }, { id: 'm5', label: '$5,000-$10,000' }, { id: 'm10', label: '$10,000-$20,000' }, { id: 'm20', label: 'Больше $20,000' }, { id: 'other', label: 'Платит кто-то другой' }], money, 'money');
     const purposeItems = mk([{ id: 'live', label: 'Переехать жить' }, { id: 'tour', label: 'Приехать туристом' }], purpose, 'purpose');
     const entryItems = mk([{ id: 'have', label: 'Есть виза или статус' }, { id: 'need', label: 'Нужна помощь с оформлением' }, { id: 'unk', label: 'Пока не знаю' }], entry, 'entry');
     const lawItems = mk([{ id: 'no', label: 'Нет' }, { id: 'yes', label: 'Да' }, { id: 'unk', label: 'Не уверен(а)' }], law, 'law');
@@ -308,7 +308,8 @@ class Component extends DCLogic {
     const isStudy = vk === 'study';
     const isTalent = vk === 'talent';
     const lowScale = isPlan && who === 'one' && !isStudy && !isTalent;
-    const visaMoneyItems = mk(A(isStudy ? [['m1', 'До $30 тысяч'], ['m2', '$30-50 тысяч'], ['m3', '$50-80 тысяч'], ['m4', 'Больше $80 тысяч']] : isTalent ? [['m1', 'До $15 тысяч'], ['m2', '$15-30 тысяч'], ['m3', '$30-60 тысяч'], ['m4', 'Больше $60 тысяч']] : lowScale ? [['l1', 'До $5 тысяч'], ['l2', '$5-10 тысяч'], ['l3', '$10-25 тысяч'], ['l4', 'Больше $25 тысяч']] : [['m1', 'До $10 тысяч'], ['m2', '$10-25 тысяч'], ['m3', '$25-50 тысяч'], ['m4', 'Больше $50 тысяч']]), S.visaMoney ?? '', 'visaMoney');
+    const kidsScale = isPlan && who === 'kids' && !isStudy && !isTalent;
+    const visaMoneyItems = mk(A(isStudy ? [['m1', 'До $30 тысяч'], ['m2', '$30-50 тысяч'], ['m3', '$50-80 тысяч'], ['m4', 'Больше $80 тысяч']] : isTalent ? [['m1', 'До $15 тысяч'], ['m2', '$15-30 тысяч'], ['m3', '$30-60 тысяч'], ['m4', 'Больше $60 тысяч']] : lowScale ? [['l1', 'До $5 тысяч'], ['l2', '$5-10 тысяч'], ['l3', '$10-25 тысяч'], ['l4', 'Больше $25 тысяч']] : kidsScale ? [['k1', 'До $15 тысяч'], ['k2', '$15-30 тысяч'], ['k3', '$30-60 тысяч'], ['k4', 'Больше $60 тысяч']] : [['m1', 'До $10 тысяч'], ['m2', '$10-25 тысяч'], ['m3', '$25-50 тысяч'], ['m4', 'Больше $50 тысяч']]), S.visaMoney ?? '', 'visaMoney');
     const visaMoneyTitle = isStudy ? 'Сколько денег у вас есть на учёбу в США?' : (status === 'plan' ? 'Сколько денег у вас есть на оформление визы и переезд?' : 'Сколько денег у вас есть на оформление визы?');
     const visaMoneyHint = isStudy ? 'Обучение за первый год, сборы и жильё. Сумма на всех, кто едет с вами' : (status === 'plan' ? 'Адвокат, сборы и первые месяцы жизни в США. Сумма на всех, кто едет с вами' : 'Адвокат, сборы и жизнь на время оформления. Сумма на всех членов семьи');
     const showBiz = (svc.includes('visa') && S.visaKind === 'biz') || svc.includes('bizvisa');
@@ -337,19 +338,19 @@ class Component extends DCLogic {
     const noUS = isPlan && svc.length > 0 && svc.every((x) => x === 'auto' || x === 'credit');
     const noWhen = isPlan && when === 'later';
     const showMoney = !(svc.length > 0 && svc.every((x) => x === 'visa' || x === 'bizvisa'));
-    const noMoney = isPlan && showMoney && (money === 'lt5' || (money === 'm5' && who !== 'one'));
+    const noMoney = isPlan && showMoney && ((who === 'one' && money === 'lt5') || (who === 'fam' && money === 'f1') || (who === 'kids' && money === 'k1'));
     const noTour = isPlan && !visaOnly && purpose === 'tour';
     const noLaw = isPlan && law === 'yes';
-    const noVisaMoney = visaOnly && ((showBiz && (S.bizAmt === 'b1' || S.bizAmt === 'b2')) || (showVisaMoney && (lowScale ? S.visaMoney === 'l1' : S.visaMoney === 'm1')));
+    const noVisaMoney = visaOnly && ((showBiz && (S.bizAmt === 'b1' || S.bizAmt === 'b2')) || (showVisaMoney && (lowScale ? S.visaMoney === 'l1' : kidsScale ? S.visaMoney === 'k1' : S.visaMoney === 'm1')));
     const verdictNo = noWhen || noMoney || noLaw || noTour || noHome || noUS || noVisaMoney;
     const reasons = [];
-    if (noVisaMoney) reasons.push(showBiz ? 'для бизнес-визы обычно нужно вложить от $100 тысяч, а у вас сейчас меньше' : isStudy ? 'для учёбы нужно показать деньги на первый год, это обычно от $30 тысяч, а у вас сейчас меньше' : isTalent ? 'для визы талантов нужно хотя бы $15 тысяч на адвоката, сборы и первые месяцы жизни в США, а у вас сейчас меньше' : (lowScale ? 'для такой визы нужно хотя бы $5 тысяч на адвоката, сборы и первые месяцы жизни в США, а у вас сейчас меньше' : 'для такой визы нужно хотя бы $10 тысяч на адвоката, сборы и первые месяцы жизни в США, а у вас сейчас меньше'));
+    if (noVisaMoney) reasons.push(showBiz ? 'для бизнес-визы обычно нужно вложить от $100 тысяч, а у вас сейчас меньше' : isStudy ? 'для учёбы нужно показать деньги на первый год, это обычно от $30 тысяч, а у вас сейчас меньше' : isTalent ? 'для визы талантов нужно хотя бы $15 тысяч на адвоката, сборы и первые месяцы жизни в США, а у вас сейчас меньше' : (lowScale ? 'для такой визы нужно хотя бы $5 тысяч на адвоката, сборы и первые месяцы жизни в США, а у вас сейчас меньше' : kidsScale ? 'для такой визы с детьми нужно хотя бы $15 тысяч на адвоката, сборы и первые месяцы жизни в США, а у вас сейчас меньше' : 'для такой визы нужно хотя бы $10 тысяч на адвоката, сборы и первые месяцы жизни в США, а у вас сейчас меньше'));
     if (noTour) reasons.push('мы помогаем тем, кто переезжает жить, а с поездками в качестве туриста не помогаем');
     if (noLaw) reasons.push('при судимости или запрете на въезд нужен иммиграционный юрист, а такие случаи мы не берём');
     if (noUS) reasons.push('машину и кредитную историю мы делаем только тем, кто уже живёт в США');
     if (noHome) reasons.push('жильё мы подбираем тем, кто уже живёт в США или переезжает в ближайшие 3 месяца');
     if (noWhen) reasons.push('мы работаем с теми, кто переезжает в ближайший год, а у вас срок позже или пока не определён');
-    if (noMoney) reasons.push(who === 'one' ? 'для переезда нужно иметь хотя бы $5,000 на первые месяцы, а у вас сейчас меньше' : 'для переезда вдвоём или с детьми нужно иметь хотя бы $10,000 на первые месяцы, а у вас сейчас меньше');
+    if (noMoney) reasons.push(who === 'one' ? 'для переезда нужно иметь хотя бы $5,000 на первые месяцы, а у вас сейчас меньше' : who === 'fam' ? 'для переезда вдвоём нужно иметь хотя бы $10,000 на первые месяцы, а у вас сейчас меньше' : 'для переезда с детьми нужно иметь хотя бы $15,000 на первые месяцы, а у вас сейчас меньше');
     const noText = 'Извините, сейчас мы не сможем вам помочь, потому что ' + (reasons[0] || '') + '.';
     const whenList = isPlan
       ? [{ id: 'm3', label: 'В ближайшие 3 месяца' }, { id: 'm6', label: '3-6 месяцев' }, { id: 'y', label: '6-12 месяцев' }, { id: 'later', label: 'Позже или пока изучаю' }]
