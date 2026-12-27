@@ -287,7 +287,7 @@ class Component extends DCLogic {
     const homeWhoItems = mk(A([['one', 'Один'], ['two', 'Пара'], ['fam', 'Семья с детьми']]), S.hwho ?? '', 'hwho');
     const petsItems = mk(A([['no', 'Нет'], ['yes', 'Да']]), S.pets ?? '', 'pets');
     const incomeItems = mk(A([['yes', 'Да, есть'], ['no', 'Пока нет']]), S.income ?? '', 'income');
-    const visaKindItems = mk(A([['work', 'Хочу работать в США'], ['study', 'Хочу учиться в США'], ['biz', 'Хочу вложить деньги в бизнес'], ['family', 'Брак или родственники в США'], ['talent', 'Есть особые достижения (виза талантов)'], ['unk', 'Не знаю, помогите разобраться']]), S.visaKind ?? '', 'visaKind');
+    const visaKindItems = mk(A([['biz', 'Бизнес (вложение в бизнес)'], ['study', 'Учёба (студенческая)'], ['work', 'Работа'], ['family', 'Семья'], ['talent', 'Виза талантов'], ['unk', 'Не знаю, помогите разобраться']]), S.visaKind ?? '', 'visaKind');
     const visaNowItems = mk(A([['valid', 'Есть действующая виза'], ['ending', 'Виза заканчивается или закончилась'], ['none', 'Нет статуса']]), S.visaNow ?? '', 'visaNow');
     const chan = S.chan ?? 'wa';
     const chanItems = mk(A([['wa', 'WhatsApp'], ['tg', 'Telegram'], ['call', 'Звонок']]), chan, 'chan');
