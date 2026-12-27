@@ -435,6 +435,8 @@ class Component extends DCLogic {
       canNext: step < 3,
       isLast: step === 3,
       showStatus: !S.hideStatus && !onlyProf,
+      showChecklist: onlyProf ? S.profWhere === 'plan' : (status === 'plan' || svc.includes('cons')),
+      noChecklist: !(onlyProf ? S.profWhere === 'plan' : (status === 'plan' || svc.includes('cons'))),
       next: () => { this.setState({ step: Math.min(3, step + 1) }); setTimeout(() => this.scrollToForm(), 80); },
       back: () => { this.setState({ step: Math.max(1, step - 1) }); setTimeout(() => this.scrollToForm(), 80); },
       showOk2: !isPlan,
