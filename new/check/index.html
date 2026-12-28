@@ -660,6 +660,10 @@ html{-webkit-text-size-adjust:100%}
 <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height:44px;padding:10px 16px;border-radius:14px;font-size:15px;font-weight:600;border:1.5px solid #0A0A0A;background:{{ c.bg }};color:{{ c.fg }};text-align:left">{{ c.label }}</button>
 </sc-for>
 </div>
+<sc-if value="{{ showProfOwn }}" hint-placeholder-val="{{ false }}">
+<label for="profOwn" style="font-size:15px;color:#6B7280">Напишите, чему ещё хотите научиться</label>
+<input id="profOwn" type="text" placeholder="Например, сварка" style="min-height:52px;padding:0 14px;border:1.5px solid #0A0A0A;border-radius:14px;font-size:16px;color:#0A0A0A;background:#FFFFFF">
+</sc-if>
 </div>
 <div style="display:flex;flex-direction:column;gap:10px">
 <div style="font-weight:700;font-size:17px">Как хотите учиться?</div>
@@ -839,9 +843,9 @@ html{-webkit-text-size-adjust:100%}
 </div>
 </div>
 </template>
-<script src="config.js?v=1798493684"></script>
-<script src="engine.js?v=1798493684"></script>
-<script src="component.js?v=1798493684"></script>
-<script src="app.js?v=1798493684"></script>
+<script src="config.js?v=1798493810"></script>
+<script src="engine.js?v=1798493810"></script>
+<script src="component.js?v=1798493810"></script>
+<script src="app.js?v=1798493810"></script>
 </body>
 </html>
