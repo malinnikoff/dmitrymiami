@@ -304,7 +304,7 @@ class Component extends DCLogic {
     const checkGroups = CKD[ctab].map((g) => ({
       title: g.title,
       hasTitle: !!g.title,
-      items: g.items.map((it) => ({ n: ++ckn, t: it.t, h: it.h, mark: ckd[it.t] ? '✓' : String(ckn), cbg: ckd[it.t] ? '#0A0A0A' : '#FFD600', cfg: ckd[it.t] ? '#FFD600' : '#0A0A0A', tcol: ckd[it.t] ? '#6B7280' : '#0A0A0A', blabel: ckd[it.t] ? '✓ Сделано' : 'Отметить как сделанное', bbg: ckd[it.t] ? '#FFE46B' : '#FFFFFF', toggle: () => this.ckToggle(it.t), lines: it.l.map((x) => { const i = x.indexOf(': '); return i > 0 && i <= 26 ? { lead: x.slice(0, i + 1), text: x.slice(i + 2) } : { lead: '', text: x }; }), help: it.help ? { label: it.help, go: () => this.startBooking() } : null }))
+      items: g.items.map((it) => ({ n: ++ckn, t: it.t, h: it.h, mark: ckd[it.t] ? '✓' : String(ckn), cbg: ckd[it.t] ? '#0A0A0A' : '#FFD600', cfg: ckd[it.t] ? '#FFD600' : '#0A0A0A', tcol: ckd[it.t] ? '#6B7280' : '#0A0A0A', blabel: ckd[it.t] ? '✓ Сделано' : 'Отметить как сделанное', bbg: ckd[it.t] ? '#FFF1A8' : '#FFFFFF', toggle: () => this.ckToggle(it.t), lines: it.l.map((x) => { const i = x.indexOf(': '); return i > 0 && i <= 26 ? { lead: x.slice(0, i + 1), text: x.slice(i + 2) } : { lead: '', text: x }; }), help: it.help ? { label: it.help, go: () => this.startBooking() } : null }))
     }));
 
     const statusItems = [
