@@ -253,7 +253,7 @@
       const me = chan === 'tg' ? 'Я напишу вам в Telegram' : chan === 'call' ? 'Я позвоню вам' : 'Я свяжусь с вами';
       const thanks = S.fallback
         ? 'Откроется чат со мной. Нажмите «Отправить», и заявка придёт ко мне.'
-        : 'Заявка принята. ' + (onlyMe ? me : we) + ' в ближайшее время.';
+        : (onlyMe ? me : we) + ' в ближайшее время.';
       return Object.assign(v, {
         photoLabel: n ? 'Выбрано фото: ' + n + '. Добавить ещё' : 'Добавить фото',
         thanksText: thanks,
