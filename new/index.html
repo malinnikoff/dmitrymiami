@@ -298,7 +298,7 @@ html{-webkit-text-size-adjust:100%}
 <div style="padding:0 4px 8px;display:flex;flex-direction:column;gap:6px"><h2 style="margin:0;font-family:'Unbounded','Inter',sans-serif;font-size:19px;line-height:1.25;font-weight:700;letter-spacing:-.01em">С чем помогаю</h2><div style="font-size:15px;color:#6B7280">Выберите, с чем нужна помощь</div></div>
 <button type="button" class="row" onClick="{{ pickAuto }}" style="display:flex;align-items:center;gap:14px;padding:14px 18px;border:1.5px solid #0A0A0A;border-radius:18px;background:#FFFFFF;color:#0A0A0A;text-align:left">
 <span style="flex:none;width:44px;height:44px;border-radius:22px;background:#F59E0B;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14l2-6h14l2 6v4h-3v-2H6v2H3zM3 14h18"/></svg></span>
-<span style="flex:1"><span style="display:block;font-size:18px;font-weight:700">Машина</span><span style="display:block;font-size:15px;color:#6B7280">Подберу машину и сопровожу покупку до получения ключей.</span></span>
+<span style="flex:1"><span style="display:block;font-size:18px;font-weight:700">Машина</span><span style="display:block;font-size:15px;color:#6B7280">Подберём машину и сопроводим покупку до получения ключей.</span></span>
 </button>
 <button type="button" class="row" onClick="{{ pickHome }}" style="display:flex;align-items:center;gap:14px;padding:14px 18px;border:1.5px solid #0A0A0A;border-radius:18px;background:#FFFFFF;color:#0A0A0A;text-align:left">
 <span style="flex:none;width:44px;height:44px;border-radius:22px;background:#FB7185;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/></svg></span>
@@ -544,7 +544,7 @@ html{-webkit-text-size-adjust:100%}
 </sc-if>
 <sc-if value="{{ showPay }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:10px">
-<div style="display:flex;flex-direction:column;gap:4px"><div style="font-weight:700;font-size:17px">Какой максимальный платёж в месяц вас устроит?</div><div style="color:#6B7280;font-size:15px">Назовите максимум, так я подберу больше вариантов.</div></div>
+<div style="display:flex;flex-direction:column;gap:4px"><div style="font-weight:700;font-size:17px">Какой максимальный платёж в месяц вас устроит?</div><div style="color:#6B7280;font-size:15px">Назовите максимум, так мы подберём больше вариантов.</div></div>
 <div style="display:flex;flex-wrap:wrap;gap:10px">
 <sc-for list="{{ payItems }}" as="c" hint-placeholder-count="6">
 <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height:44px;padding:0 16px;border-radius:14px;font-size:15px;font-weight:600;border:1.5px solid #0A0A0A;background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</button>
@@ -594,7 +594,7 @@ html{-webkit-text-size-adjust:100%}
 <label for="trPhotos" style="display:flex;align-items:center;justify-content:center;min-height:52px;border:1.5px dashed #0A0A0A;border-radius:14px;font-size:16px;font-weight:600;background:#FFFFFF;cursor:pointer">{{ photoLabel }}</label>
 <input id="trPhotos" type="file" accept="image/*" multiple style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
 </div>
-<div style="color:#6B7280;font-size:15px">Эти данные нужны, чтобы я точно оценил вашу машину.</div>
+<div style="color:#6B7280;font-size:15px">Эти данные нужны, чтобы мы точно оценили вашу машину.</div>
 </div>
 </sc-if>
 <sc-if value="{{ showHome }}" hint-placeholder-val="{{ false }}">
@@ -858,9 +858,9 @@ html{-webkit-text-size-adjust:100%}
 </div>
 </div>
 </template>
-<script src="config.js?v=1798659273"></script>
-<script src="engine.js?v=1798659273"></script>
-<script src="component.js?v=1798659273"></script>
-<script src="app.js?v=1798659273"></script>
+<script src="config.js?v=1798659338"></script>
+<script src="engine.js?v=1798659338"></script>
+<script src="component.js?v=1798659338"></script>
+<script src="app.js?v=1798659338"></script>
 </body>
 </html>
