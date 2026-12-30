@@ -249,7 +249,7 @@
       const n = this.files.length;
       const svcs = S.svc || [];
       const onlyMe = svcs.length > 0 && svcs.every((k) => ['cons', 'auto', 'work'].indexOf(k) >= 0);
-      const we = chan === 'tg' ? 'Я напишу вам в Telegram' : chan === 'call' ? 'Я позвоню вам' : 'Я свяжусь с вами';
+      const we = chan === 'tg' ? 'Мы напишем вам в Telegram' : chan === 'call' ? 'Мы позвоним вам' : 'Мы свяжемся с вами';
       const me = chan === 'tg' ? 'Я напишу вам в Telegram' : chan === 'call' ? 'Я позвоню вам' : 'Я свяжусь с вами';
       const thanks = S.fallback
         ? 'Откроется чат со мной. Нажмите «Отправить», и заявка придёт ко мне.'
