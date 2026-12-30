@@ -433,8 +433,8 @@ class Component extends DCLogic {
     const times = ['10:00', '11:30', '13:00', '15:00', '16:30', '18:00'];
     const bDay = S.bDay ?? 'd2';
     const bTime = S.bTime ?? '11:30';
-    const bookDays = days.map((x) => ({ dow: x.dow, num: x.num, on: bDay === x.id, bg: bDay === x.id ? '#FFD600' : '#FFFFFF', pick: () => this.setState({ bDay: x.id }) }));
-    const bookSlots = times.map((t) => ({ label: t, on: bTime === t, bg: bTime === t ? '#FFD600' : '#FFFFFF', pick: () => this.setState({ bTime: t }) }));
+    const bookDays = days.map((x) => ({ dow: x.dow, num: x.num, on: bDay === x.id, bg: bDay === x.id ? '#FFF1A8' : '#FFFFFF', pick: () => this.setState({ bDay: x.id }) }));
+    const bookSlots = times.map((t) => ({ label: t, on: bTime === t, bg: bTime === t ? '#FFF1A8' : '#FFFFFF', pick: () => this.setState({ bTime: t }) }));
     const DET = this.details();
     const base = DET[S.detail] || DET.cons;
     const d = base;
