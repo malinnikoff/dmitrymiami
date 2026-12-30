@@ -118,7 +118,7 @@
       else if (to === 'us') this.state = Object.assign(this.state, { page: 'us', status: 'in', hideStatus: true, svc: [] });
       else if (SVC.indexOf(to) >= 0) this.state = Object.assign(this.state, { page: 'us', status: 'in', hideStatus: true, svc: [to], detail: to });
       else if (to === 'cons') this.state = Object.assign(this.state, { page: 'move', status: 'plan', hideStatus: true, svc: ['cons'], detail: 'cons' });
-      else if (to === 'check') this.state = Object.assign(this.state, { page: 'move', status: 'plan', hideStatus: true, check: true });
+      else if (to === 'check') this.state = Object.assign(this.state, { page: 'move', status: 'plan', hideStatus: true, check: true, ctab: new URLSearchParams(location.search).get('t') === 'after' ? 'after' : 'before' });
       else if (to === 'book') this.state = Object.assign(this.state, { page: 'move', status: 'plan', hideStatus: true, book: true, svc: ['cons'] });
     }
     /* ===== отправка ===== */
