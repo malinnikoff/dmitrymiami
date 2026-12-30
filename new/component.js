@@ -34,7 +34,7 @@ class Component extends DCLogic {
       first: { title: 'Первые недели в США', lead: 'Расскажу, что сделать в первые недели: банк, связь, SSN, ID и права. И подскажу, к кому обратиться.', pain: 'В первые недели нужно сделать много всего сразу, и каждый шаг зависит от другого. Ошибка в порядке стоит времени и денег.', gains: ['Поймёте, с чего начать и в каком порядке', 'Узнаете, как открыть счёт и карту, оформить связь, получить SSN, ID и права', 'Подскажу, к кому обратиться, если нужна помощь'], cta: 'Узнать, с чего начать', note: 'Я свяжусь с вами и расскажу, с чего начать' },
       health: { title: 'Медицина и страховка', lead: 'В США без страховки один визит к врачу может стоить тысячи долларов. Страховка нужна каждому.', pain: 'Страховок много, у каждой свои условия, и в них легко запутаться.', gains: ['Получите ответы на все вопросы по страховке и медицине', 'Узнаете, какая страховка подходит именно вам', 'Не придётся искать страхового агента самому и рисковать деньгами'], cta: 'Узнать про страховку', note: 'Мы свяжемся с вами в ближайшее время' },
       prof: { isProf: true, profs: this.profList(), title: 'Обучение профессии', lead: 'Я знаю людей, которые учат востребованным профессиям в\u00a0США. Познакомлю вас с\u00a0тем, кто подходит под вашу цель.', pain: 'Хочется новую профессию, но непонятно, у\u00a0кого учиться и\u00a0можно ли доверять.', gains: ['Познакомлю с\u00a0человеком, который учит этому', 'Узнаете, сколько это стоит и\u00a0сколько времени займёт'], cta: 'Выбрать профессию', note: 'Мы свяжемся с вами в ближайшее время' },
-      work: { title: 'Работа', lead: 'Я знаю работодателей в США, которые ищут людей. Подскажем, к кому из них обратиться по вашей специальности.', pain: 'Нет связей, и непонятно, куда идти со своей специальностью.', gains: ['Узнаете, какие работодатели ищут людей с вашей специальностью', 'Получите контакты работодателей, которым нужны такие люди', 'Если у меня есть работодатель под вашу профессию, помогу вам с ним связаться'], cta: 'Узнать про работу', note: 'Мы свяжемся с вами в ближайшее время' },
+      work: { title: 'Работа', lead: 'Я знаю работодателей в США, которым нужны люди. Если вы подходите, помогу вам с ними связаться.', pain: 'Нет связей, и непонятно, куда идти со своей специальностью.', gains: ['Узнаете, нужны ли работодателям люди с вашей специальностью', 'Если у меня есть подходящий работодатель, помогу вам с ним связаться', 'Если подходящего нет, скажу честно, и вы не потеряете время'], cta: 'Узнать про работу', note: 'Мы свяжемся с вами в ближайшее время' },
     };
   }
   missingFields() {
@@ -323,6 +323,7 @@ class Component extends DCLogic {
     const carCondItems = mk(A([['new', 'Новая'], ['used', 'С пробегом'], ['any', 'Не важно']]), S.carCond ?? '', 'carCond');
     const carPayItems = mk(A([['credit', 'Кредит'], ['lease', 'Лизинг'], ['cash', 'Наличные'], ['unk', 'Пока не знаю']]), S.carPay ?? '', 'carPay');
     const scoreItems = mk(A([['s1', 'Ниже 580'], ['s2', '580-669'], ['s3', '670-739'], ['s4', '740 и выше'], ['s0', 'Не знаю']]), S.score ?? '', 'score');
+    const wpermItems = mk(A([['y', 'Да'], ['n', 'Пока нет'], ['u', 'Не знаю']]), S.wperm ?? '', 'wperm');
     const ssnItems = mk(A([['y', 'Да'], ['n', 'Пока нет']]), S.ssn ?? '', 'ssn');
     const tradeItems = mk(A([['no', 'Нет'], ['yes', 'Есть']]), S.trade ?? '', 'trade');
     const homeKindItems = mk(A([['rent', 'Аренда'], ['buy', 'Покупка'], ['unk', 'Пока не знаю']]), S.homeKind ?? '', 'homeKind');
@@ -365,6 +366,8 @@ class Component extends DCLogic {
     const showHome = !isPlan && svc.includes('home');
     const showProf = svc.includes('prof');
     const showCredit = !isPlan && svc.includes('credit');
+    const showWork = svc.includes('work');
+    const showWorkPerm = showWork && !isPlan;
     const showPay = showCar && S.carPay !== 'cash';
     const showScore = showCredit || (showCar && financed);
     const showSsn = showCredit || showHome || (showCar && financed);
@@ -462,7 +465,7 @@ class Component extends DCLogic {
       goIn: () => this.enter('us'),
       backEntry: () => this.enter(null),
       goPlan: () => this.enter('move'),
-      statusItems, svcItems, profItems, showProf, profWhereItems, profFmtItems, profExpItems, showPurposeEntry, visaUnk, introText, whenItems, moneyItems, purposeItems, fromItems, carCondItems, carPayItems, payItems, showPay,  showTrade: showCar && S.trade === 'yes', showPayOwn: showPay && S.pay === 'p0', showProfOwn: profs.includes('other'), scoreItems, ssnItems, tradeItems, homeKindItems, homeWhoItems, petsItems, incomeItems, goalItems, negItems, cardsItems, chanItems, chanWa: chan === 'wa', chanTg: chan === 'tg', chanCall: chan === 'call', showCar, showVisa, showVisaPick, showBiz, showMoney, showVisaMoney, visaMoneyItems, visaMoneyTitle, visaMoneyHint, bizAmtItems, bizPassItems, visaKindItems, visaNowItems, showHome, showCredit, showScore, showSsn, entryItems, lawItems, whoItems, isPlan,
+      showWork, showWorkPerm, wpermItems, statusItems, svcItems, profItems, showProf, profWhereItems, profFmtItems, profExpItems, showPurposeEntry, visaUnk, introText, whenItems, moneyItems, purposeItems, fromItems, carCondItems, carPayItems, payItems, showPay,  showTrade: showCar && S.trade === 'yes', showPayOwn: showPay && S.pay === 'p0', showProfOwn: profs.includes('other'), scoreItems, ssnItems, tradeItems, homeKindItems, homeWhoItems, petsItems, incomeItems, goalItems, negItems, cardsItems, chanItems, chanWa: chan === 'wa', chanTg: chan === 'tg', chanCall: chan === 'call', showCar, showVisa, showVisaPick, showBiz, showMoney, showVisaMoney, visaMoneyItems, visaMoneyTitle, visaMoneyHint, bizAmtItems, bizPassItems, visaKindItems, visaNowItems, showHome, showCredit, showScore, showSsn, entryItems, lawItems, whoItems, isPlan,
       cityLabel: onlyProf ? 'В каком штате или городе хотите учиться' : isPlan ? 'В какой город или штат хотите приехать' : 'Город и штат',
       noText,
       verdictNo, curious: verdictNo || (!isPlan && when === 'later'),
