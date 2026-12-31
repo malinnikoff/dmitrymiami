@@ -75,7 +75,12 @@ class Component extends DCLogic {
     setTimeout(() => this.scrollToForm(), 80);
   }
   openDetail(id) {
-    this.setState({ detail: id, svc: [id], menu: false, ...(['auto', 'home', 'credit'].includes(id) ? { status: 'in' } : {}) });
+    this.setState({ detail: id, svc: [id], menu: false, fromCheck: false, ...(['auto', 'home', 'credit'].includes(id) ? { status: 'in' } : {}) });
+    setTimeout(() => this.toPageTop(), 80);
+  }
+  openConsFromCheck() {
+    this._ckScroll = window.scrollY;
+    this.setState({ check: false, book: false, detail: 'cons', svc: ['cons'], fromCheck: true, menu: false });
     setTimeout(() => this.toPageTop(), 80);
   }
   startBooking() {
@@ -305,7 +310,7 @@ class Component extends DCLogic {
     const checkGroups = CKD[ctab].map((g) => ({
       title: g.title,
       hasTitle: !!g.title,
-      items: g.items.map((it) => ({ n: ++ckn, t: it.t, h: it.h, mark: String(ckn), cbg: ckd[it.t] ? '#0A0A0A' : '#FFD600', cfg: ckd[it.t] ? '#FFD600' : '#0A0A0A', tcol: ckd[it.t] ? '#6B7280' : '#0A0A0A', blabel: ckd[it.t] ? '✓ Сделано' : 'Отметить как сделанное', bbg: ckd[it.t] ? '#FFF1A8' : '#FFFFFF', toggle: () => this.ckToggle(it.t), lines: it.l.map((x) => { const i = x.indexOf(': '); return i > 0 && i <= 26 ? { lead: x.slice(0, i + 1), text: x.slice(i + 2) } : { lead: '', text: x }; }), go: () => this.startBooking(), help: it.help ? { label: it.help } : null }))
+      items: g.items.map((it) => ({ n: ++ckn, t: it.t, h: it.h, mark: String(ckn), cbg: ckd[it.t] ? '#0A0A0A' : '#FFD600', cfg: ckd[it.t] ? '#FFD600' : '#0A0A0A', tcol: ckd[it.t] ? '#6B7280' : '#0A0A0A', blabel: ckd[it.t] ? '✓ Сделано' : 'Отметить как сделанное', bbg: ckd[it.t] ? '#FFF1A8' : '#FFFFFF', toggle: () => this.ckToggle(it.t), lines: it.l.map((x) => { const i = x.indexOf(': '); return i > 0 && i <= 26 ? { lead: x.slice(0, i + 1), text: x.slice(i + 2) } : { lead: '', text: x }; }), go: () => this.openConsFromCheck(), help: it.help ? { label: it.help } : null }))
     }));
 
     const statusItems = [
@@ -472,7 +477,8 @@ class Component extends DCLogic {
       confirmBook: () => { this.setState({ bookDone: true }); setTimeout(() => this.toPageTop(), 80); },
       bookDays, bookSlots,
       bookSummary: (days.find((x) => x.id === bDay) || days[0]).full + ', ' + bTime + ' по вашему времени.',
-      closeDetail: () => { this.setState({ detail: null }); setTimeout(() => this.jump('services'), 60); },
+      closeDetail: () => { if (S.fromCheck) { const y = this._ckScroll || 0; this.setState({ detail: null, check: true, fromCheck: false }); setTimeout(() => window.scrollTo(0, y), 80); return; } this.setState({ detail: null }); setTimeout(() => this.jump('services'), 60); },
+      detailBack: S.fromCheck ? 'Назад к чек-листу' : 'Все услуги',
       helpOpen: !!S.helpOpen, helpRot: S.helpOpen ? 'rotate(180deg)' : 'none', helpExpanded: S.helpOpen ? 'true' : 'false', toggleHelp: () => this.setState({ helpOpen: !S.helpOpen }),
       pickCons: () => this.openDetail('cons'),
       pickAuto: () => this.openDetail('auto'),
