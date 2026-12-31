@@ -326,7 +326,7 @@ class Component extends DCLogic {
       { id: 'work', label: 'Работа' },
       { id: 'prof', label: 'Обучение профессии' },
       { id: 'other', label: 'Другое' }
-    ].filter((x) => (status === 'plan' ? !(x.id === 'auto' || x.id === 'credit') : !(x.id === 'cons' || x.id === 'study' || x.id === 'first'))).map((x) => {
+    ].filter((x) => (status === 'plan' ? !(x.id === 'auto' || x.id === 'credit') : !(x.id === 'study' || x.id === 'first'))).map((x) => {
       const on = svc.includes(x.id);
       return { label: (on ? '✓ ' : '') + x.label, on, ...this.pill(on), toggle: () => this.setState({ svc: on ? svc.filter((i) => i !== x.id) : svc.concat(x.id) }) };
     });
