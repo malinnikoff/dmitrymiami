@@ -194,7 +194,9 @@
       if (ig) { B.push({ text: '📷 Instagram', url: ig.url }); L.push('📷 Instagram: @' + E(ig.nick)); }
       const ansL = [];
       const shortQ = (k) => { const t = String(k).trim(); const i = t.indexOf('?'); return (i > 0 ? t.slice(0, i) : t.replace(/[:.]$/, '')).trim(); };
-      [1, 2, 3].forEach((n) => { const a = this.ans[n]; if (a) Object.keys(a).forEach((k) => ansL.push(E(shortQ(k)) + ': <b>' + E(a[k]) + '</b>')); });
+      const LABELS = [['С кем переезжа', 'Кто едет'], ['Когда планируете', 'Сроки'], ['Сколько денег', 'Бюджет'], ['Есть ли у вас виза', 'Виза'], ['Из какой страны', 'Откуда'], ['В какой город', 'Город'], ['Ваша ситуация', 'Ситуация'], ['Что нужно', 'Тема']];
+      const shortLabel = (k) => { const t = shortQ(k); for (const [p, l] of LABELS) if (t.startsWith(p)) return l; return t; };
+      [1, 2, 3].forEach((n) => { const a = this.ans[n]; if (a) Object.keys(a).forEach((k) => ansL.push(E(shortLabel(k)) + ': <b>' + E(a[k]) + '</b>')); });
       if (ansL.length) { L.push(HR); ansL.forEach((x) => L.push(x)); }
       if (this.files.length) { L.push(''); L.push('📎 Фото: ' + this.files.length + ' шт. (ниже)'); }
       if (rv.sentNo) L.push('\n⚠️ Сайт показал отказ: ' + E(rv.noText));
