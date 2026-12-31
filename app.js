@@ -179,24 +179,26 @@
       const E = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       const TYPES = { auto: '🚗 Машина', home: '🏠 Жильё', credit: '💳 Кредитная история', visa: '🛂 Визы', bizvisa: '💼 Бизнес-визы', work: '💼 Работа', study: '🎓 Учёба', prof: '🎓 Обучение профессии', first: '🧭 Первые недели', health: '🩺 Медицина и страховка', cons: '📞 Консультация' };
       const tp = (S.svc || []).map((k) => (k === 'visa' && S.visaKind === 'biz' ? TYPES.bizvisa : TYPES[k])).filter(Boolean);
+      const HR = '━━━━━━━━━━━━━━';
+      const CI = { wa: '💬', tg: '✉️', call: '📞' };
       L.push(rv.curious ? '<b>👀 ЛЮБОПЫТНО</b>' : '<b>🔥 ГОРЯЧАЯ ЗАЯВКА</b>');
       L.push('<b>' + E(tp.length ? tp.join(' + ') : (S.status === 'plan' ? '✈️ Переезд' : '🆕 Заявка')) + '</b>');
+      if (!((S.svc || []).length && (S.svc || []).every((k) => k === 'prof'))) L.push(S.status === 'plan' ? '✈️ Планирует переезд' : '🇺🇸 Уже в США');
       if ((S.svc || []).some((k) => ['first', 'health', 'visa', 'bizvisa'].indexOf(k) >= 0)) L.push((S.svc || []).some((k) => k === 'visa' || k === 'bizvisa') ? '⚠️ Нет партнёра: подобрать адвоката, ответить лично' : '⚠️ Нет партнёра: ответить лично, подобрать человека');
-      L.push('');
-      L.push('<b>' + E((this.vals.nm || '').trim()) + '</b>');
-      L.push(E(CHAN[c.chan]) + ': ' + E(c.value));
-      if (!((S.svc || []).length && (S.svc || []).every((k) => k === 'prof'))) L.push(E(S.status === 'plan' ? 'Планирует переезд' : 'Уже в США'));
+      L.push(HR);
+      L.push('👤 <b>' + E((this.vals.nm || '').trim()) + '</b>');
+      L.push(CI[c.chan] + ' ' + E(CHAN[c.chan]) + ': ' + E(c.value));
       const cl = this.chatLink(c);
       if (cl) B.push({ text: c.chan === 'wa' ? '💬 WhatsApp' : '💬 Telegram', url: cl });
       const ig = this.igLink();
-      if (ig) { B.push({ text: '📷 Instagram', url: ig.url }); L.push('Instagram: @' + E(ig.nick)); }
-      const sv = (rv.svcItems || []).filter((x) => x.on).map((x) => x.label.replace(/^✓\s*/, ''));
+      if (ig) { B.push({ text: '📷 Instagram', url: ig.url }); L.push('📷 Instagram: @' + E(ig.nick)); }
       const ansL = [];
-      [1, 2, 3].forEach((n) => { const a = this.ans[n]; if (a) Object.keys(a).forEach((k) => ansL.push(E(k.replace(/\?$/, '')) + ': <b>' + E(a[k]) + '</b>')); });
-      if (ansL.length) { L.push(''); ansL.forEach((x) => L.push(x)); }
-      if (this.files.length) { L.push(''); L.push('Фото: ' + this.files.length + ' шт. (ниже)'); }
+      const shortQ = (k) => { const t = String(k).trim(); const i = t.indexOf('?'); return (i > 0 ? t.slice(0, i) : t.replace(/[:.]$/, '')).trim(); };
+      [1, 2, 3].forEach((n) => { const a = this.ans[n]; if (a) Object.keys(a).forEach((k) => ansL.push('<i>' + E(shortQ(k)) + '</i>\n<b>' + E(a[k]) + '</b>')); });
+      if (ansL.length) { L.push(HR); L.push('<blockquote>' + ansL.join('\n\n') + '</blockquote>'); }
+      if (this.files.length) { L.push(''); L.push('📎 Фото: ' + this.files.length + ' шт. (ниже)'); }
       if (rv.sentNo) L.push('\n⚠️ Сайт показал отказ: ' + E(rv.noText));
-      if (this.source) { L.push(''); L.push('Источник: ' + E(this.source)); }
+      if (this.source) { L.push(''); L.push('<i>Источник: ' + E(this.source) + '</i>'); }
       this._buttons = B;
       return L.join('\n');
     }
@@ -227,11 +229,12 @@
       const igb = this.igLink(); const cb = this.chatLink(c);
       const E = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       const when = rv.bookSummary.replace(' по вашему времени.', '');
-      const tL = ['<b>💰 КОНСУЛЬТАЦИЯ $150</b>', '<b>' + E(when) + '</b>', '(время клиента' + (tz ? ', ' + E(tz) : '') + ')', '', '<b>' + E((this.vals.bn || '').trim()) + '</b>', E(CHAN[c.chan]) + ': ' + E(c.value)];
+      const HR = '━━━━━━━━━━━━━━'; const CI = { wa: '💬', tg: '✉️', call: '📞' };
+      const tL = ['<b>💰 КОНСУЛЬТАЦИЯ $150</b>', '📅 <b>' + E(when) + '</b>', '<i>время клиента' + (tz ? ', ' + E(tz) : '') + '</i>', HR, '👤 <b>' + E((this.vals.bn || '').trim()) + '</b>', CI[c.chan] + ' ' + E(CHAN[c.chan]) + ': ' + E(c.value)];
       const bB = [];
       if (cb) bB.push({ text: c.chan === 'wa' ? '💬 WhatsApp' : '💬 Telegram', url: cb });
-      if (igb) { bB.push({ text: '📷 Instagram', url: igb.url }); tL.push('Instagram: @' + E(igb.nick)); }
-      if (this.source) { tL.push(''); tL.push('Источник: ' + E(this.source)); }
+      if (igb) { bB.push({ text: '📷 Instagram', url: igb.url }); tL.push('📷 Instagram: @' + E(igb.nick)); }
+      if (this.source) { tL.push(''); tL.push('<i>Источник: ' + E(this.source) + '</i>'); }
       const text = tL.join('\n');
       this.setState({ sending: true, sendErr: '' });
       try {
