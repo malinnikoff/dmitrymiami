@@ -194,8 +194,8 @@
       if (ig) { B.push({ text: '📷 Instagram', url: ig.url }); L.push('📷 Instagram: @' + E(ig.nick)); }
       const ansL = [];
       const shortQ = (k) => { const t = String(k).trim(); const i = t.indexOf('?'); return (i > 0 ? t.slice(0, i) : t.replace(/[:.]$/, '')).trim(); };
-      [1, 2, 3].forEach((n) => { const a = this.ans[n]; if (a) Object.keys(a).forEach((k) => ansL.push('<i>' + E(shortQ(k)) + '</i>\n<b>' + E(a[k]) + '</b>')); });
-      if (ansL.length) { L.push(HR); L.push('<blockquote>' + ansL.join('\n\n') + '</blockquote>'); }
+      [1, 2, 3].forEach((n) => { const a = this.ans[n]; if (a) Object.keys(a).forEach((k) => ansL.push(E(shortQ(k)) + ': <b>' + E(a[k]) + '</b>')); });
+      if (ansL.length) { L.push(HR); ansL.forEach((x) => L.push(x)); }
       if (this.files.length) { L.push(''); L.push('📎 Фото: ' + this.files.length + ' шт. (ниже)'); }
       if (rv.sentNo) L.push('\n⚠️ Сайт показал отказ: ' + E(rv.noText));
       if (this.source) { L.push(''); L.push('<i>Источник: ' + E(this.source) + '</i>'); }
