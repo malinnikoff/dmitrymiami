@@ -20,7 +20,10 @@
     }
     readSource() {
       const q = new URLSearchParams(location.search); const o = [];
-      ['to', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'ref'].forEach((k) => { if (q.get(k)) o.push(k + '=' + q.get(k)); });
+      const PG = { move: 'переезд', us: 'я уже в США', cons: 'консультация', check: 'чек-лист', book: 'запись на консультацию', auto: 'авто', home: 'жильё', credit: 'кредитная история', visa: 'визы', bizvisa: 'бизнес-визы', work: 'работа', prof: 'обучение профессии', study: 'учёба', first: 'первые шаги', health: 'здоровье' };
+      const to = q.get('to') || (/\/check\/?$/.test(location.pathname) ? 'check' : '');
+      if (to) o.push('Сайт, ' + (PG[to] || to));
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'ref'].forEach((k) => { if (q.get(k)) o.push(k + '=' + q.get(k)); });
       return o.join(', ');
     }
     makeDays() {
