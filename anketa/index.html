@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<base href="/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Анкета к консультации - Свой человек в Майами</title>
+<meta name="description" content="Несколько вопросов перед консультацией, чтобы разобрать именно вашу ситуацию">
+<meta property="og:title" content="Анкета к консультации - Свой человек в Майами">
+<meta property="og:description" content="Несколько вопросов перед консультацией, чтобы разобрать именно вашу ситуацию">
+<meta property="og:url" content="https://dmitrymiami.com/anketa/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dmitrymiami.com/og3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://dmitrymiami.com/anketa/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFD600'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='%230A0A0A'%3E%D0%94%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FFFFFF;color:#0A0A0A;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea{font-family:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:20px 20px 56px;display:flex;flex-direction:column;gap:28px}
+.brand{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:#374151}
+.brand img{width:44px;height:44px;border-radius:22px;border:1.5px solid #0A0A0A;object-fit:cover;flex:none}
+h1{margin:0;font-family:'Unbounded','Inter',sans-serif;font-weight:700;font-size:26px;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+.lead{margin:0;font-size:18px;line-height:1.45;color:#374151;text-wrap:pretty}
+form{display:flex;flex-direction:column;gap:24px}
+.q{display:flex;flex-direction:column;gap:10px;border:0;margin:0;padding:0;min-width:0}
+.q[hidden]{display:none}
+.lbl{font-size:17px;font-weight:700;line-height:1.3;padding:0}
+.opt{font-weight:500;color:#6B7280}
+.hint{margin:0;font-size:15px;line-height:1.4;color:#4B5563}
+input[type=text],input[type=tel],textarea{width:100%;min-height:52px;padding:0 14px;border:1.5px solid #0A0A0A;border-radius:14px;font-size:16px;color:#0A0A0A;background:#FFFFFF}
+textarea{padding:12px 14px;min-height:112px;resize:vertical;line-height:1.4}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #0A0A0A;outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:48px;padding:0 16px;border:1.5px solid #0A0A0A;border-radius:14px;background:#FFFFFF;color:#0A0A0A;font-size:16px;font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{background:#FFF1A8}
+.bad input,.bad textarea,.bad .chip{border-color:#D92D20}
+.bad .lbl{color:#B42318}
+.msg{display:none;font-size:15px;line-height:1.4;color:#B42318;font-weight:600}
+.bad .msg{display:block}
+.go{min-height:56px;width:100%;border:1.5px solid #0A0A0A;border-radius:16px;background:#FFF1A8;color:#0A0A0A;font-size:17px;font-weight:800;cursor:pointer}
+.go[disabled]{opacity:.6;cursor:default}
+.err{margin:0;font-size:15px;line-height:1.4;color:#B42318;font-weight:600}
+.err:empty{display:none}
+.done{background:#EAF4FB;border:1.5px solid #CFE3F3;border-radius:24px;padding:28px 22px;display:flex;flex-direction:column;gap:12px}
+.done h2{margin:0;font-family:'Unbounded','Inter',sans-serif;font-weight:700;font-size:22px;line-height:1.25}
+.done p{margin:0;font-size:18px;line-height:1.45;color:#374151}
+.dry{font-size:14px;color:#4B5563}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="brand"><img src="ava.jpg" alt="" width="44" height="44"><span>Свой человек в Майами</span></div>
+
+<div id="formBox" style="display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<h1>Анкета к консультации</h1>
+<p class="lead">Вы записались и оплатили консультацию. Ответьте на несколько вопросов, чтобы я подготовился и мы разобрали именно вашу ситуацию.</p>
+</div>
+
+<form id="f" novalidate>
+<div class="q" data-req="name">
+<label class="lbl" for="nm">Как вас зовут?</label>
+<input id="nm" type="text" autocomplete="name">
+<span class="msg">Напишите, как вас зовут.</span>
+</div>
+
+<div class="q">
+<label class="lbl" for="ig">Instagram <span class="opt">(если есть)</span></label>
+<input id="ig" type="text" placeholder="@ваш_ник" autocapitalize="none" autocorrect="off">
+</div>
+
+<fieldset class="q" data-req="where">
+<legend class="lbl">Вы уже в США или планируете переезд?</legend>
+<div class="chips" data-single="where">
+<button type="button" class="chip" data-v="in" aria-pressed="false">Уже в США</button>
+<button type="button" class="chip" data-v="plan" aria-pressed="false">Планирую переезд</button>
+</div>
+<span class="msg">Выберите один вариант.</span>
+</fieldset>
+
+<div class="q" id="qCity" hidden>
+<label class="lbl" for="city">В каком вы городе и штате?</label>
+<input id="city" type="text" placeholder="Например: Майами, Флорида">
+</div>
+
+<div class="q" id="qFrom" hidden>
+<label class="lbl" for="from">Откуда и куда едете?</label>
+<input id="from" type="text" placeholder="Например: из Киева в Майами">
+</div>
+
+<fieldset class="q" id="qWhen" hidden>
+<legend class="lbl">Когда планируете переезд?</legend>
+<div class="chips" data-single="when">
+<button type="button" class="chip" data-v="В ближайшие 3 месяца" aria-pressed="false">В ближайшие 3 месяца</button>
+<button type="button" class="chip" data-v="Через 3-6 месяцев" aria-pressed="false">Через 3-6 месяцев</button>
+<button type="button" class="chip" data-v="Позже, чем через полгода" aria-pressed="false">Позже, чем через полгода</button>
+<button type="button" class="chip" data-v="Пока не знаю" aria-pressed="false">Пока не знаю</button>
+</div>
+</fieldset>
+
+<fieldset class="q">
+<legend class="lbl">Какая у вас виза или статус?</legend>
+<div class="chips" data-single="visa">
+<button type="button" class="chip" data-v="Есть виза" aria-pressed="false">Есть виза</button>
+<button type="button" class="chip" data-v="Грин-карта или гражданство" aria-pressed="false">Грин-карта или гражданство</button>
+<button type="button" class="chip" data-v="Пока нет статуса" aria-pressed="false">Пока нет статуса</button>
+<button type="button" class="chip" data-v="Не знаю" aria-pressed="false">Не знаю</button>
+</div>
+</fieldset>
+
+<fieldset class="q">
+<legend class="lbl">С кем вы?</legend>
+<div class="chips" data-single="who">
+<button type="button" class="chip" data-v="Один" aria-pressed="false">Один</button>
+<button type="button" class="chip" data-v="Пара" aria-pressed="false">Пара</button>
+<button type="button" class="chip" data-v="Семья с детьми" aria-pressed="false">Семья с детьми</button>
+</div>
+</fieldset>
+
+<fieldset class="q">
+<legend class="lbl">С чем нужна помощь? <span class="opt">(можно несколько)</span></legend>
+<div class="chips" data-multi="topics">
+<button type="button" class="chip" data-v="Жильё" aria-pressed="false">Жильё</button>
+<button type="button" class="chip" data-v="Машина" aria-pressed="false">Машина</button>
+<button type="button" class="chip" data-v="Кредитная история" aria-pressed="false">Кредитная история</button>
+<button type="button" class="chip" data-v="Визы и документы" aria-pressed="false">Визы и документы</button>
+<button type="button" class="chip" data-v="Работа" aria-pressed="false">Работа</button>
+<button type="button" class="chip" data-v="Учёба" aria-pressed="false">Учёба</button>
+<button type="button" class="chip" data-v="Медицина и страховка" aria-pressed="false">Медицина и страховка</button>
+<button type="button" class="chip" data-v="Другое" aria-pressed="false">Другое</button>
+</div>
+</fieldset>
+
+<div class="q" data-req="questions">
+<label class="lbl" for="qs">Ваши главные вопросы</label>
+<p class="hint">Напишите, что хотите узнать. Чем конкретнее, тем полезнее будет консультация.</p>
+<textarea id="qs" rows="4"></textarea>
+<span class="msg">Напишите хотя бы один вопрос.</span>
+</div>
+
+<div class="q">
+<label class="lbl" for="done">Что уже сделано?</label>
+<p class="hint">Например: виза, билеты, жильё, работа.</p>
+<textarea id="done" rows="3"></textarea>
+</div>
+
+<p class="err" id="err" role="alert"></p>
+<button type="submit" class="go" id="go">Отправить анкету</button>
+</form>
+</div>
+
+<div class="done" id="thanks" hidden>
+<h2>Спасибо! Анкета у меня.</h2>
+<p>Я посмотрю ваши ответы перед консультацией и подготовлюсь к вашим вопросам.</p>
+<p class="dry" id="dry" hidden>Это макет: анкета никуда не отправлена.</p>
+</div>
+</main>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  var CFG = window.SITE_CONFIG || {};
+  var DRY = !CFG.leadUrl || /[?&]dry=1/.test(location.search);
+  var $ = function (id) { return document.getElementById(id); };
+  var S = { where: '', when: '', visa: '', who: '', topics: [] };
+  var E = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+  var flat = function (x) { return String(x).replace(/\s*\n+\s*/g, ' / ').replace(/\s+/g, ' ').trim(); };
+
+  // Подставить имя из ссылки, если оно есть: ?name=Анна
+  try { var pn = new URLSearchParams(location.search).get('name'); if (pn) $('nm').value = pn.slice(0, 80); } catch (e) {}
+
+  // Кнопки выбора
+  document.querySelectorAll('[data-single]').forEach(function (box) {
+    var key = box.getAttribute('data-single');
+    box.querySelectorAll('.chip').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-v');
+        S[key] = S[key] === v ? '' : v;
+        box.querySelectorAll('.chip').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-v') === S[key] ? 'true' : 'false'); x.textContent = (x.getAttribute('data-v') === S[key] ? '✓ ' : '') + x.getAttribute('data-label'); });
+        if (key === 'where') { $('qCity').hidden = S.where !== 'in'; $('qFrom').hidden = S.where !== 'plan'; $('qWhen').hidden = S.where !== 'plan'; clearBad(box.closest('.q')); }
+      });
+    });
+  });
+  document.querySelectorAll('[data-multi] .chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-v'); var i = S.topics.indexOf(v);
+      if (i >= 0) S.topics.splice(i, 1); else S.topics.push(v);
+      var on = S.topics.indexOf(v) >= 0;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = (on ? '✓ ' : '') + b.getAttribute('data-label');
+    });
+  });
+  document.querySelectorAll('.chip[data-v]').forEach(function (b) { b.setAttribute('data-label', b.textContent.trim()); });
+
+  function clearBad(q) { if (q) q.classList.remove('bad'); }
+  ['nm', 'qs'].forEach(function (id) { $(id).addEventListener('input', function () { clearBad($(id).closest('.q')); $('err').textContent = ''; }); });
+
+  function igNick() {
+    var raw = $('ig').value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[/?#].*$/, '');
+    return /^[A-Za-z0-9._]{1,30}$/.test(raw) ? raw : '';
+  }
+  function build() {
+    var HR = '━━━━━━━━━━━━━━';
+    var name = flat($('nm').value).slice(0, 80);
+    var L = ['<b>📋 АНКЕТА К КОНСУЛЬТАЦИИ</b>', '<b>📞 Консультация</b>', S.where === 'plan' ? '✈️ Планирует переезд' : '🇺🇸 Уже в США', HR];
+    L.push('👤 <b>' + E(name) + '</b>');
+    var B = [];
+    var nick = igNick();
+    if (nick) { B.push({ text: '📷 Instagram', url: 'https://instagram.com/' + nick }); L.push('📷 Instagram: @' + E(nick)); }
+    L.push(HR);
+    var row = function (k, v) { v = flat(v || ''); if (v) L.push(k + ': <b>' + E(v.slice(0, 1200)) + '</b>'); };
+    row('Сейчас', S.where === 'plan' ? 'Планирует переезд' : 'Уже в США');
+    if (S.where === 'in') row('Город', $('city').value);
+    if (S.where === 'plan') { row('Откуда и куда', $('from').value); row('Сроки', S.when); }
+    row('Виза', S.visa);
+    row('С кем', S.who);
+    row('Темы', S.topics.join(', '));
+    row('Вопросы', $('qs').value);
+    row('Уже сделано', $('done').value);
+    L.push('');
+    L.push('Источник: анкета после оплаты');
+    return { text: L.join('\n'), buttons: B };
+  }
+
+  function check() {
+    var bad = [];
+    if (!$('nm').value.trim()) bad.push($('nm').closest('.q'));
+    if (!S.where) bad.push(document.querySelector('[data-req=where]'));
+    if (!$('qs').value.trim()) bad.push($('qs').closest('.q'));
+    document.querySelectorAll('.q.bad').forEach(function (q) { q.classList.remove('bad'); });
+    bad.forEach(function (q) { q.classList.add('bad'); });
+    if (bad.length) { bad[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    return bad.length === 0;
+  }
+
+  var sending = false;
+  $('f').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (sending) return;
+    $('err').textContent = '';
+    if (!check()) { $('err').textContent = 'Заполните поля, которые подсвечены красным.'; return; }
+    var p = build();
+    var done = function () {
+      $('formBox').hidden = true; $('thanks').hidden = false; $('dry').hidden = !DRY;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    if (DRY) { done(); return; }
+    sending = true; $('go').disabled = true; $('go').textContent = 'Отправляю...';
+    var fd = new FormData(); fd.append('text', p.text); fd.append('hp', ''); fd.append('buttons', JSON.stringify(p.buttons));
+    var ctl = new AbortController(); var to = setTimeout(function () { ctl.abort(); }, 25000);
+    fetch(CFG.leadUrl, { method: 'POST', body: fd, signal: ctl.signal }).then(function (r) {
+      clearTimeout(to);
+      if (!r.ok) throw new Error('bad ' + r.status);
+      done();
+    }).catch(function () {
+      clearTimeout(to);
+      sending = false; $('go').disabled = false; $('go').textContent = 'Отправить анкету';
+      $('err').textContent = 'Не получилось отправить. Проверьте интернет и нажмите ещё раз или напишите мне в Telegram: @dmtriy_miami';
+    });
+  });
+})();
+</script>
+</body>
+</html>
