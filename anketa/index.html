@@ -74,6 +74,13 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
 <span class="msg">Напишите, как вас зовут.</span>
 </div>
 
+<div class="q" data-req="wa">
+<label class="lbl" for="wa">Ваш WhatsApp</label>
+<p class="hint">Номер, который вы указали при записи. По нему я найду вашу запись.</p>
+<input id="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="+1 305 123 4567">
+<span class="msg">Напишите номер WhatsApp из записи.</span>
+</div>
+
 <div class="q">
 <label class="lbl" for="ig">Instagram <span class="opt">(если есть)</span></label>
 <input id="ig" type="text" placeholder="@ваш_ник" autocapitalize="none" autocorrect="off">
@@ -177,7 +184,11 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
   var flat = function (x) { return String(x).replace(/\s*\n+\s*/g, ' / ').replace(/\s+/g, ' ').trim(); };
 
   // Подставить имя из ссылки, если оно есть: ?name=Анна
-  try { var pn = new URLSearchParams(location.search).get('name'); if (pn) $('nm').value = pn.slice(0, 80); } catch (e) {}
+  try {
+    var up = new URLSearchParams(location.search);
+    if (up.get('name')) $('nm').value = up.get('name').slice(0, 80);
+    var pw = up.get('wa') || up.get('whatsapp'); if (pw) $('wa').value = pw.slice(0, 30);
+  } catch (e) {}
 
   // Кнопки выбора
   document.querySelectorAll('[data-single]').forEach(function (box) {
@@ -203,18 +214,22 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
   document.querySelectorAll('.chip[data-v]').forEach(function (b) { b.setAttribute('data-label', b.textContent.trim()); });
 
   function clearBad(q) { if (q) q.classList.remove('bad'); }
-  ['nm', 'qs'].forEach(function (id) { $(id).addEventListener('input', function () { clearBad($(id).closest('.q')); $('err').textContent = ''; }); });
+  ['nm', 'wa', 'qs'].forEach(function (id) { $(id).addEventListener('input', function () { clearBad($(id).closest('.q')); $('err').textContent = ''; }); });
 
   function igNick() {
     var raw = $('ig').value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[/?#].*$/, '');
     return /^[A-Za-z0-9._]{1,30}$/.test(raw) ? raw : '';
   }
+  function waDigits() { return $('wa').value.replace(/\D/g, ''); }
   function build() {
     var HR = '━━━━━━━━━━━━━━';
     var name = flat($('nm').value).slice(0, 80);
     var L = ['<b>📋 АНКЕТА К КОНСУЛЬТАЦИИ</b>', '<b>📞 Консультация</b>', S.where === 'plan' ? '✈️ Планирует переезд' : '🇺🇸 Уже в США', HR];
     L.push('👤 <b>' + E(name) + '</b>');
     var B = [];
+    var wd = waDigits();
+    L.push('💬 WhatsApp: ' + E(flat($('wa').value).slice(0, 40)));
+    if (wd.length >= 7 && wd.length <= 15) B.push({ text: '💬 WhatsApp', url: 'https://wa.me/' + wd });
     var nick = igNick();
     if (nick) { B.push({ text: '📷 Instagram', url: 'https://instagram.com/' + nick }); L.push('📷 Instagram: @' + E(nick)); }
     L.push(HR);
@@ -235,6 +250,7 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
   function check() {
     var bad = [];
     if (!$('nm').value.trim()) bad.push($('nm').closest('.q'));
+    var w = waDigits(); if (w.length < 7 || w.length > 15) bad.push($('wa').closest('.q'));
     if (!S.where) bad.push(document.querySelector('[data-req=where]'));
     if (!$('qs').value.trim()) bad.push($('qs').closest('.q'));
     document.querySelectorAll('.q.bad').forEach(function (q) { q.classList.remove('bad'); });
